@@ -1,4 +1,7 @@
+import { CurrentPage } from "./components/PortfolioSection";
+import { PointerEffects } from "./components/PointerEffects";
 import { useEffect, useState } from "react";
+import { flushSync } from "react-dom";
 import { PORTFOLIO_DATA, type NavLinkItem, type PortfolioData } from "../shared/portfolio";
 import { Header } from "./components/Header";
 import { Hero } from "./components/Hero";
@@ -19,10 +22,36 @@ const NAV_LINKS: NavLinkItem[] = [
   { label: "Contact", href: "#contact" }
 ];
 
-const SECTION_RULE_CLASS =
-  "mx-auto w-[calc(100%-2.5rem)] max-w-[calc(1080px-6rem)] border-0 border-t border-orbit sm:w-[calc(100%-4rem)]";
+function currentPage() {
+  return NAV_LINKS.find(link => link.href === window.location.hash)?.href ?? "";
+}
 
 export function App() {
+  const [page, setPage] = useState(currentPage);
+
+  useEffect(() => {
+    function navigate() {
+      function showPage() {
+        flushSync(() => setPage(currentPage()));
+        window.scrollTo(0, 0);
+        document.getElementById("main-content")?.focus({ preventScroll: true });
+      }
+
+      if (document.startViewTransition && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        document.startViewTransition(showPage);
+      } else {
+        showPage();
+      }
+    }
+    window.addEventListener("hashchange", navigate);
+    return () => window.removeEventListener("hashchange", navigate);
+  }, []);
+
+  useEffect(() => {
+    const label = NAV_LINKS.find(link => link.href === page)?.label;
+    document.title = label ? `${label} | William Tu` : "William Tu — Software Engineer";
+  }, [page]);
+
   const [portfolio, setPortfolio] = useState<PortfolioData>(PORTFOLIO_DATA);
 
   useEffect(() => {
@@ -43,45 +72,39 @@ export function App() {
   };
 
   return (
-    <>
+    <CurrentPage.Provider value={page}>
+      <PointerEffects />
       <a
         href="#main-content"
+        onClick={(event) => {
+          event.preventDefault();
+          document.getElementById("main-content")?.focus();
+        }}
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-plum focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-white"
       >
         Skip to main content
       </a>
 
-      <Header name={portfolio.name} navLinks={NAV_LINKS} onOpenResume={handleOpenResume} />
+      {page && <Header name={portfolio.name} navLinks={NAV_LINKS} onOpenResume={handleOpenResume} />}
 
-      <main id="main-content">
-        <Hero
-          name={portfolio.name}
-          role={portfolio.role}
-          focus={portfolio.focus}
-          onOpenResume={handleOpenResume}
-        />
+      <main id="main-content" tabIndex={-1}>
+        {!page && <Hero name={portfolio.name} links={NAV_LINKS} onOpenResume={handleOpenResume} />}
 
-        <hr className={SECTION_RULE_CLASS} />
+        <div className="print-intro">
+          <h1>{portfolio.name}</h1>
+          <p>{portfolio.role}</p>
+          <p>{portfolio.focus}</p>
+        </div>
 
         <AboutSection facts={portfolio.aboutFacts} paragraphs={portfolio.aboutParagraphs} />
 
-        <hr className={SECTION_RULE_CLASS} />
-
         <ExperienceSection experiences={portfolio.experiences} />
-
-        <hr className={SECTION_RULE_CLASS} />
 
         <EducationSection education={portfolio.education} skillGroups={portfolio.skillGroups} />
 
-        <hr className={SECTION_RULE_CLASS} />
-
         <ProjectsSection projects={portfolio.projects} />
 
-        <hr className={SECTION_RULE_CLASS} />
-
         <HobbiesSection artworks={portfolio.artworks} />
-
-        <hr className={SECTION_RULE_CLASS} />
 
         <ContactSection
           prompt={portfolio.contact.prompt}
@@ -92,7 +115,7 @@ export function App() {
         />
       </main>
 
-      <Footer />
-    </>
+      {page && <Footer />}
+    </CurrentPage.Provider>
   );
 }

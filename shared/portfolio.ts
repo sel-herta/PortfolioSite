@@ -88,7 +88,7 @@ export const PORTFOLIO_DATA: PortfolioData = {
   aboutFacts: [
     {
       label: "Education",
-      value: "Oregon State University (Expected Dec 2027)"
+      value: "Oregon State University (Expected June 2028)"
     },
     {
       label: "Locations",
@@ -103,7 +103,7 @@ export const PORTFOLIO_DATA: PortfolioData = {
     }
   ],
   aboutParagraphs: [
-    "I’m a Computer Science student at Oregon State University (with a Mathematics minor) who’s just genuinely interested in backend and infrastructure work. Outside of school and programming, I spend a lot of my free time playing arcade rhythm games—especially Pump It Up, where I compete as a Top 20 player globally.",
+    "I’m a Computer Science student at Oregon State University with a minor in Mathematics. My primary focus is backend and infrastructure work. Outside of school and programming, I spend a lot of my free time playing arcade rhythm games—especially Pump It Up, where I compete as a Top 20 player globally.",
     "Earlier on, I spent a year tutoring CS and Calculus students at Chemeketa Community College, and I also completed a Software Development Engineer internship at AWS on the EC2 Managed Infrastructure Modeling team, where I worked on backend security checks and automated AWS resource ownership updates."
   ],
   experiences: [
@@ -142,7 +142,7 @@ export const PORTFOLIO_DATA: PortfolioData = {
     institution: "Oregon State University",
     location: "Corvallis, OR",
     degree: "Bachelor of Computer Science, Minor in Mathematics",
-    dates: "Sep 2025 – Expected Dec 2027",
+    dates: "Sep 2025 – Expected June 2028",
     gpa: "GPA: 3.84 / 4.0",
     keyClasses: [
       "Data Structures and Algorithms",

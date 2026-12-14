@@ -51,8 +51,8 @@ const PANELS: Record<PanelId, PanelConfig> = {
 function PanelGlyph({ id }: { id: PanelId }) {
   if (id === "center") {
     return (
-      <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.75} aria-hidden="true">
-        <circle cx="12" cy="12" r="5" />
+      <svg className="h-9 w-9" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.75} aria-hidden="true">
+        <path d="M12 3Q13 11 20 12Q13 13 12 21Q11 13 4 12Q11 11 12 3Z" fill="currentColor" stroke="none" />
       </svg>
     );
   }
@@ -64,7 +64,7 @@ function PanelGlyph({ id }: { id: PanelId }) {
   };
   return (
     <svg
-      className="h-6 w-6"
+      className="h-9 w-9"
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
@@ -80,7 +80,7 @@ function PanelGlyph({ id }: { id: PanelId }) {
 
 export function PumpItUpPad() {
   const [activePanel, setActivePanel] = useState<PanelId | null>(null);
-  const [readout, setReadout] = useState("Tap or press Q E S Z C");
+  const [readout, setReadout] = useState("Tap a panel or focus it and use Q E S Z C");
   const timerRef = useRef<number | undefined>(undefined);
 
   useEffect(() => {
@@ -97,6 +97,7 @@ export function PumpItUpPad() {
   };
 
   const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    if (event.ctrlKey || event.metaKey || event.altKey) return;
     const key = event.key.toLowerCase();
     const match = Object.values(PANELS).find((panel) => panel.keyHint === key);
     if (match) {
@@ -113,39 +114,35 @@ export function PumpItUpPad() {
         type="button"
         onClick={() => triggerPanel(id)}
         aria-label={cfg.ariaLabel}
-        className={`piu-panel flex h-14 w-full items-center justify-center rounded-lg border ${cfg.colorClasses} ${isPressed ? "is-active" : ""}`}
+        className={`piu-panel flex relative aspect-square w-full items-center justify-center rounded-sm border ${cfg.colorClasses} ${isPressed ? "is-active" : ""}`}
       >
         <PanelGlyph id={id} />
+        <kbd aria-hidden="true" className="absolute bottom-0.5 right-1.5 text-xs uppercase">{cfg.keyHint}</kbd>
       </button>
     );
   };
 
   return (
-    <div className="piu-pad-wrap rounded-xl border border-orbit bg-cosmos p-5">
-      <div className="mb-3 flex items-center justify-between gap-3">
-        <span className="text-sm font-semibold text-starlight">Pump It Up 5-Panel Pad</span>
-        <span className="tabular-nums text-xs text-lavender" aria-live="polite">
-          {readout}
-        </span>
-      </div>
+    <div className="piu-pad-wrap">
       <div
-        className="mx-auto grid max-w-[216px] grid-cols-3 gap-2"
+        className="piu-pad"
         role="group"
         aria-label="Interactive Pump It Up 5-panel step pad"
         onKeyDown={handleKeyDown}
       >
         {renderPanel("up-left")}
-        <div className="h-14 w-full rounded-lg border border-orbit/60 bg-obsidian" aria-hidden="true" />
+        <div className="piu-spacer" aria-hidden="true" />
         {renderPanel("up-right")}
 
-        <div className="h-14 w-full rounded-lg border border-orbit/60 bg-obsidian" aria-hidden="true" />
+        <div className="piu-spacer" aria-hidden="true" />
         {renderPanel("center")}
-        <div className="h-14 w-full rounded-lg border border-orbit/60 bg-obsidian" aria-hidden="true" />
+        <div className="piu-spacer" aria-hidden="true" />
 
         {renderPanel("down-left")}
-        <div className="h-14 w-full rounded-lg border border-orbit/60 bg-obsidian" aria-hidden="true" />
+        <div className="piu-spacer" aria-hidden="true" />
         {renderPanel("down-right")}
       </div>
+      <p className="mt-4 min-h-10 text-center text-sm text-lavender" aria-live="polite">{readout}</p>
     </div>
   );
 }

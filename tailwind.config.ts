@@ -1,27 +1,27 @@
 import type { Config } from "tailwindcss";
 
 export default {
-  content: ["./index.html", "./src/**/*.{ts,tsx}"],
+  content: ["./index.html", "./src/**/*.{ts,tsx}", "./shared/**/*.ts"],
   theme: {
     extend: {
       colors: {
-        obsidian: "#08080e",
+        obsidian: "#12111b",
         cosmos: "#11111d",
         cosmosAlt: "#171728",
-        starlight: "#f3f0f8",
-        lavender: "#b5afc8",
+        starlight: "#e0def3",
+        lavender: "#b6b5ce",
         orbit: "#28253e",
         orbitStrong: "#413a63",
         plum: "#563282",
         plumHover: "#45276a",
-        wisteria: "#c9b8ea",
+        wisteria: "#c7a8ff",
         sapphire: "#9ab4e8",
         gold: "#dfc278",
-        crimson: "#d96b86"
+        crimson: "#f08ba8"
       },
       fontFamily: {
-        display: ['"Cormorant Garamond"', "Georgia", "serif"],
-        sans: ['"Karla"', "system-ui", "-apple-system", "sans-serif"]
+        display: ['"Space Mono"', "monospace"],
+        sans: ['"Space Grotesk Variable"', "system-ui", "-apple-system", "sans-serif"]
       }
     }
   },

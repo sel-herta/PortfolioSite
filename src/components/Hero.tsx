@@ -1,92 +1,98 @@
-import { ArrowDownIcon } from "./Icons";
+import { useEffect, useRef } from "react";
+import type { NavLinkItem } from "../../shared/portfolio";
+import { ArrowUpRightIcon } from "./Icons";
+import { Navigation } from "./Header";
+
+function StepField() {
+  const ref = useRef<HTMLCanvasElement>(null);
+
+  useEffect(() => {
+    const canvas = ref.current!;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let frame = 0;
+    let pointerX = -500;
+    let pointerY = -500;
+
+    function move(event: PointerEvent) {
+      pointerX = event.clientX;
+      pointerY = event.clientY;
+    }
+
+    function leave() {
+      pointerX = pointerY = -500;
+    }
+
+    const draw = () => {
+      const width = canvas.clientWidth;
+      const height = canvas.clientHeight;
+      const scale = Math.min(window.devicePixelRatio, 2);
+      if (canvas.width !== Math.round(width * scale) || canvas.height !== Math.round(height * scale)) {
+        canvas.width = Math.round(width * scale);
+        canvas.height = Math.round(height * scale);
+        ctx.setTransform(scale, 0, 0, scale, 0, 0);
+        ctx.font = '12px "Space Mono", monospace';
+      }
+      ctx.clearRect(0, 0, width, height);
+      const t = reduced.matches ? 0 : performance.now() / 8500;
+      for (let y = 10; y < height; y += 19) {
+        for (let x = 7; x < width; x += 16) {
+          const dx = x - width / 2;
+          const dy = y - height / 2;
+          const proximity = reduced.matches ? 0 : Math.max(0, 1 - Math.hypot(x - pointerX, y - pointerY) / 145);
+          const wave = Math.sin(dx / 180 + t) * 54 + Math.sin(dx / 78 - t) * 15;
+          const orbit = Math.hypot(dx * 0.55, dy + wave + proximity * 35);
+          const band = Math.cos(orbit / 19 + Math.sin(y / 130 + t));
+          if (band < 0.63) continue;
+          const beat = (x * 7 + y * 13) % 23;
+          ctx.globalAlpha = (band - 0.63) * (0.52 + proximity);
+          ctx.fillStyle = beat === 0 ? "#f3d493" : dy < 0 ? "#c49bf4" : "#88bafa";
+          ctx.fillText(beat === 0 ? "✦" : beat < 5 ? (dx * dy > 0 ? "╲" : "╱") : "·", x, y);
+        }
+      }
+    };
+
+    const refresh = () => {
+      window.clearInterval(frame);
+      draw();
+      if (!reduced.matches) frame = window.setInterval(draw, 64);
+    };
+    refresh();
+    reduced.addEventListener("change", refresh);
+    window.addEventListener("resize", draw);
+    window.addEventListener("pointermove", move);
+    document.documentElement.addEventListener("pointerleave", leave);
+    return () => {
+      window.clearInterval(frame);
+      reduced.removeEventListener("change", refresh);
+      window.removeEventListener("resize", draw);
+      window.removeEventListener("pointermove", move);
+      document.documentElement.removeEventListener("pointerleave", leave);
+    };
+  }, []);
+
+  return <canvas ref={ref} aria-hidden="true" />;
+}
 
 interface HeroProps {
   name: string;
-  role: string;
-  focus: string;
+  links: NavLinkItem[];
   onOpenResume: () => void;
 }
 
-export function Hero({ name, role, focus, onOpenResume }: HeroProps) {
+export function Hero({ name, links, onOpenResume }: HeroProps) {
   return (
-    <section className="hero-backdrop relative overflow-hidden pt-20 pb-16 sm:pt-28 sm:pb-24" aria-labelledby="hero-title">
-      <div
-        className="hero-astrolabe pointer-events-none absolute right-[-6rem] top-1/2 hidden -translate-y-1/2 opacity-40 lg:block"
-        aria-hidden="true"
-      >
-        <svg className="h-[460px] w-[460px]" viewBox="0 0 400 400" fill="none">
-          <circle cx="200" cy="200" r="180" stroke="#413a63" strokeWidth={1} />
-          <circle
-            cx="200"
-            cy="200"
-            r="142"
-            stroke="#dfc278"
-            strokeOpacity={0.45}
-            strokeWidth={1}
-            strokeDasharray="4 8"
-            className="astrolabe-ring"
-          />
-          <ellipse
-            cx="200"
-            cy="200"
-            rx="164"
-            ry="72"
-            transform="rotate(-24 200 200)"
-            stroke="#9ab4e8"
-            strokeOpacity={0.4}
-            strokeWidth={1}
-          />
-          <ellipse
-            cx="200"
-            cy="200"
-            rx="164"
-            ry="72"
-            transform="rotate(24 200 200)"
-            stroke="#c9b8ea"
-            strokeOpacity={0.32}
-            strokeWidth={1}
-          />
-          <line x1="200" y1="12" x2="200" y2="388" stroke="#28253e" strokeWidth={1} />
-          <line x1="12" y1="200" x2="388" y2="200" stroke="#28253e" strokeWidth={1} />
-          <circle cx="200" cy="58" r="3" fill="#dfc278" />
-          <circle cx="316" cy="134" r="2.5" fill="#9ab4e8" />
-          <circle cx="96" cy="284" r="2.5" fill="#c9b8ea" />
-        </svg>
-      </div>
-
-      <div className="relative z-10 mx-auto max-w-[1080px] px-5 sm:px-8 lg:px-12">
-        <h1
-          id="hero-title"
-          className="text-balance font-display text-[clamp(3.4rem,9vw,6rem)] font-bold leading-[0.98] tracking-[-0.025em] text-starlight"
-        >
-          {name}
-        </h1>
-        <p className="mt-5 max-w-[48ch] text-lg font-medium text-starlight sm:text-xl">{role}</p>
-        <p className="mt-2.5 max-w-[58ch] text-base text-lavender sm:text-[1.05rem]">{focus}</p>
-
-        <div className="hero-actions mt-9 mb-12 flex flex-wrap items-center gap-3.5">
-          <a
-            href="#projects"
-            className="inline-flex items-center gap-2 rounded-full border border-orbitStrong bg-plum px-6 py-3 text-[0.95rem] font-semibold text-white no-underline transition hover:border-wisteria hover:bg-plumHover"
-          >
-            View Selected Projects
-          </a>
-          <button
-            type="button"
-            onClick={onOpenResume}
-            className="inline-flex items-center gap-2 rounded-full border border-orbitStrong bg-cosmos px-6 py-3 text-[0.95rem] font-semibold text-starlight transition hover:border-gold hover:bg-cosmosAlt hover:text-white"
-          >
-            Open Resume (PDF / Print)
-          </button>
-        </div>
-
-        <a
-          href="#about"
-          className="scroll-cue inline-flex items-center gap-2 text-sm font-medium text-lavender no-underline transition hover:text-starlight"
-        >
-          <ArrowDownIcon />
-          <span>Scroll to explore</span>
-        </a>
+    <section className="landing" aria-labelledby="hero-title">
+      <StepField />
+      <div className="landing-copy">
+        <h1 id="hero-title">{name}<img src="/step.svg" width="58" height="58" alt="" /></h1>
+        <p>hey, i’m william. i study computer science at Oregon State and interned at AWS. i focus on backend systems and infrastructure, and play competitive Pump It Up.</p>
+        <Navigation links={links} />
+        <button className="resume-link mt-5" onClick={onOpenResume} type="button">
+          resume <ArrowUpRightIcon />
+        </button>
       </div>
     </section>
   );

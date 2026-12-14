@@ -1,3 +1,4 @@
+import { PortfolioSection } from "./PortfolioSection";
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from "react";
 import type { ExperienceItem } from "../../shared/portfolio";
 import { ArrowLeftIcon, ArrowRightIcon } from "./Icons";
@@ -73,85 +74,74 @@ export function ExperienceSection({ experiences }: ExperienceSectionProps) {
   };
 
   return (
-    <section id="experience" className="py-16 sm:py-20" aria-labelledby="experience-heading">
-      <div className="mx-auto max-w-[1080px] px-5 sm:px-8 lg:px-12">
-        <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
-          <h2
-            id="experience-heading"
-            className="text-balance font-display text-[clamp(2rem,3.8vw,2.75rem)] font-semibold leading-tight tracking-[-0.02em] text-starlight"
+    <PortfolioSection
+      id="experience"
+      title="Experience"
+      controls={
+        <div className="timeline-controls hidden items-center gap-2.5 md:flex" aria-label="Timeline navigation controls">
+          <span className="tabular-nums mr-1.5 text-sm text-lavender" aria-live="polite">
+            {activeIndex + 1} of {experiences.length}
+          </span>
+          <button
+            type="button"
+            onClick={() => scrollToCard(getClosestIndex() - 1)}
+            disabled={activeIndex === 0}
+            aria-label="Previous experience card"
+            className="inline-flex items-center gap-1.5 rounded-md border border-orbitStrong bg-cosmos px-4 py-2 text-sm font-semibold text-starlight transition hover:border-wisteria hover:bg-plum hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
           >
-            Experience
-          </h2>
-          <div className="timeline-controls hidden items-center gap-2.5 md:flex" aria-label="Timeline navigation controls">
-            <span className="tabular-nums mr-1.5 text-sm text-lavender" aria-live="polite">
-              {activeIndex + 1} of {experiences.length}
-            </span>
-            <button
-              type="button"
-              onClick={() => scrollToCard(getClosestIndex() - 1)}
-              disabled={activeIndex === 0}
-              aria-label="Previous experience card"
-              className="inline-flex items-center gap-1.5 rounded-full border border-orbitStrong bg-cosmos px-4 py-2 text-sm font-semibold text-starlight transition hover:border-wisteria hover:bg-plum hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
-            >
-              <ArrowLeftIcon />
-              <span>Prev</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => scrollToCard(getClosestIndex() + 1)}
-              disabled={activeIndex >= experiences.length - 1}
-              aria-label="Next experience card"
-              className="inline-flex items-center gap-1.5 rounded-full border border-orbitStrong bg-cosmos px-4 py-2 text-sm font-semibold text-starlight transition hover:border-wisteria hover:bg-plum hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
-            >
-              <span>Next</span>
-              <ArrowRightIcon />
-            </button>
-          </div>
+            <ArrowLeftIcon />
+            <span>Prev</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => scrollToCard(getClosestIndex() + 1)}
+            disabled={activeIndex >= experiences.length - 1}
+            aria-label="Next experience card"
+            className="inline-flex items-center gap-1.5 rounded-md border border-orbitStrong bg-cosmos px-4 py-2 text-sm font-semibold text-starlight transition hover:border-wisteria hover:bg-plum hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
+          >
+            <span>Next</span>
+            <ArrowRightIcon />
+          </button>
         </div>
-
-        <div
-          ref={trackRef}
-          tabIndex={0}
-          role="region"
-          onKeyDown={handleKeyDown}
-          aria-label="Work experience timeline (scroll sideways or use arrow keys)"
-          className="timeline-track"
-        >
-          {experiences.map((item, idx) => (
-            <article
-              key={item.id}
-              ref={(el) => {
-                cardRefs.current[idx] = el;
-              }}
-              className="timeline-card flex flex-col gap-5 rounded-xl border border-orbit bg-cosmos p-6 sm:p-9"
-            >
-              <div className="flex flex-wrap items-start justify-between gap-x-6 gap-y-3 border-b border-orbit pb-4">
-                <div className="flex min-w-0 items-center gap-4">
-                  <div className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-[10px] bg-starlight ${item.logoPaddingClass}`}>
-                    <img src={item.logoSrc} alt={item.logoAlt} className="block h-full w-full object-contain" />
-                  </div>
-                  <div>
-                    <h3 className="font-display text-2xl font-bold leading-snug text-starlight">{item.organization}</h3>
-                    <p className="mt-0.5 text-[0.98rem] font-medium text-wisteria">{item.role}</p>
-                  </div>
+      }
+    >
+      <div
+        ref={trackRef}
+        tabIndex={0}
+        role="region"
+        onKeyDown={handleKeyDown}
+        aria-label="Work experience timeline (scroll sideways or use arrow keys)"
+        className="timeline-track"
+      >
+        {experiences.map((item, idx) => (
+          <article
+            key={item.id}
+            ref={(el) => {
+              cardRefs.current[idx] = el;
+            }}
+            className="timeline-card profile-row"
+          >
+            <div>
+              <div className="mb-4 flex items-center gap-3">
+                <div className={`h-12 w-12 shrink-0 rounded-md bg-starlight ${item.logoPaddingClass}`}>
+                  <img src={item.logoSrc} alt={item.logoAlt} className="h-full w-full object-contain" />
                 </div>
-                <div className="tabular-nums text-left text-sm leading-snug text-lavender md:text-right">
-                  <div>{item.dates}</div>
-                  <div>{item.location}</div>
-                </div>
+                <h3>{item.organization}</h3>
               </div>
-              <ul className="grid max-w-[65ch] list-disc gap-3 pl-5 text-starlight">
-                {item.highlights.map((bullet, bulletIdx) => (
-                  <li key={bulletIdx}>{bullet}</li>
-                ))}
-              </ul>
-            </article>
-          ))}
-        </div>
-        <p className="timeline-hint mt-2 hidden text-sm text-lavender md:block">
-          Scroll sideways, use Prev / Next, or focus the timeline and press Left / Right arrow keys.
-        </p>
+              <p className="mb-2 text-wisteria">{item.role}</p>
+              <p className="text-sm tabular-nums text-lavender">{item.dates}<br />{item.location}</p>
+            </div>
+            <ul className="grid max-w-[65ch] list-disc gap-3 pl-5 text-starlight">
+              {item.highlights.map((bullet, bulletIdx) => (
+                <li key={bulletIdx}>{bullet}</li>
+              ))}
+            </ul>
+          </article>
+        ))}
       </div>
-    </section>
+      <p className="timeline-hint mt-2 hidden text-sm text-lavender md:block">
+        Scroll sideways or use the arrow keys.
+      </p>
+    </PortfolioSection>
   );
 }

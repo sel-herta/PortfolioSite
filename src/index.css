@@ -2,183 +2,174 @@
 @tailwind components;
 @tailwind utilities;
 
-@font-face {
-  font-family: "Cormorant Garamond";
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url("/assets/fonts/cormorant-garamond-latin-ext.woff2") format("woff2");
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-@font-face {
-  font-family: "Cormorant Garamond";
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url("/assets/fonts/cormorant-garamond-latin.woff2") format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-  font-family: "Cormorant Garamond";
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-  src: url("/assets/fonts/cormorant-garamond-latin-ext.woff2") format("woff2");
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-@font-face {
-  font-family: "Cormorant Garamond";
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-  src: url("/assets/fonts/cormorant-garamond-latin.woff2") format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-  font-family: "Cormorant Garamond";
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url("/assets/fonts/cormorant-garamond-latin-ext.woff2") format("woff2");
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-@font-face {
-  font-family: "Cormorant Garamond";
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url("/assets/fonts/cormorant-garamond-latin.woff2") format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-  font-family: "Karla";
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("/assets/fonts/karla-latin-ext.woff2") format("woff2");
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-@font-face {
-  font-family: "Karla";
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("/assets/fonts/karla-latin.woff2") format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-  font-family: "Karla";
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url("/assets/fonts/karla-latin-ext.woff2") format("woff2");
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-@font-face {
-  font-family: "Karla";
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url("/assets/fonts/karla-latin.woff2") format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-  font-family: "Karla";
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-  src: url("/assets/fonts/karla-latin-ext.woff2") format("woff2");
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-@font-face {
-  font-family: "Karla";
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-  src: url("/assets/fonts/karla-latin.woff2") format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-
 :root {
   color-scheme: dark;
+  --mono: theme(fontFamily.mono);
 }
 
-body {
-  background-color: #08080e;
-  color: #f3f0f8;
-  font-family: "Karla", system-ui, -apple-system, sans-serif;
-  font-size: 1rem;
-  line-height: 1.65;
-  caret-color: #dfc278;
-  -webkit-font-smoothing: antialiased;
+html { scrollbar-color: #514766 #12111b; }
+body { font-weight: 300; -webkit-font-smoothing: antialiased; }
+::selection { background: #c7a8ff; color: #12111b; }
+:focus-visible { outline: 2px solid #dfc278; outline-offset: 4px; }
+main:focus { outline: none; }
+a { text-underline-offset: .2em; }
+h1, h2, h3 { text-wrap: balance; }
+h1, h2 { font-size: clamp(2rem, 5vw, 3rem); letter-spacing: -.035em; line-height: 1.3; }
+h3 { font-size: 1.25rem; }
+
+.portfolio-section p { line-height: 1.75; }
+
+.landing {
+  display: grid;
+  place-items: center;
+  min-height: 100svh;
+  padding: 3rem 1.5rem 10svh;
+  isolation: isolate;
 }
 
-h1,
-h2,
-h3 {
-  font-family: "Cormorant Garamond", Georgia, serif;
-  text-wrap: balance;
-}
-
-h1 {
-  font-size: clamp(3.4rem, 9vw, 6rem);
-  line-height: 0.98;
-  letter-spacing: -0.025em;
-}
-
-h2 {
-  font-size: clamp(2rem, 3.8vw, 2.75rem);
-  line-height: 1.12;
-  letter-spacing: -0.02em;
-}
-
-h3 {
-  font-size: 1.5rem;
-  line-height: 1.25;
-}
-
-::selection {
-  background-color: #563282;
-  color: #ffffff;
-}
-
-a {
-  text-underline-offset: 0.2em;
-}
-
-:focus-visible {
-  outline: 2px solid #dfc278;
-  outline-offset: 3px;
-  border-radius: 4px;
-}
-
-.hero-backdrop::before {
-  content: "";
-  position: absolute;
+.landing canvas {
+  position: fixed;
   inset: 0;
-  background-image:
-    linear-gradient(180deg, rgba(8, 8, 14, 0.44) 0%, rgba(8, 8, 14, 0.84) 68%, #08080e 100%),
-    linear-gradient(90deg, rgba(8, 8, 14, 0.9) 0%, rgba(8, 8, 14, 0.5) 56%, rgba(8, 8, 14, 0.82) 100%),
-    url("/assets/HertaBG.jpg");
-  background-size: cover;
-  background-position: center 26%;
-  opacity: 0.66;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
   pointer-events: none;
-  z-index: 0;
+  mask-image: radial-gradient(ellipse 58% 32%, transparent 22%, #000 98%);
 }
 
-@keyframes orbit-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.landing-copy { width: min(100%, 55rem); }
+.landing h1, .home-link, .resume-link, nav, .site-header {
+  display: flex;
+  align-items: center;
+}
+h1, h2, h3, nav, .home-link, .resume-link, kbd {
+  font-family: var(--mono);
+  font-weight: 400;
+  font-variant-ligatures: no-common-ligatures;
 }
 
-.astrolabe-ring {
-  transform-origin: center;
-  animation: orbit-spin 90s linear infinite;
+.landing h1 { gap: 1.4rem; }
+.landing h1 img { width: 1.16em; transition: transform .4s ease; }
+.landing h1:hover img { transform: rotate(90deg); }
+.landing p {
+  max-width: 64ch;
+  margin: 1.15rem 0 1.5rem;
+  font-size: clamp(1.1rem, 2vw, 1.28rem);
+  line-height: 1.65;
+  color: #c5c1d8;
+}
+
+nav { flex-wrap: wrap; gap: .75rem 1.5rem; }
+.landing nav { font-size: clamp(1.1rem, 2.2vw, 1.4rem); }
+.route-link { display: inline-flex; align-items: center; min-height: 2.6rem; }
+.route-link span, .section-heading h2 span { color: #bd9af8; }
+.route-link:nth-child(3n+2) span { color: #94bbff; }
+.route-link:nth-child(3n) span { color: #f29ac5; }
+.route-link span { transition: transform .2s ease; }
+.route-link:is(:hover,:focus-visible) span { transform: translateX(-.2em) rotate(32deg); }
+.route-link:is(:hover,:focus-visible), .route-link[aria-current], .resume-link:hover { color: #f3d493; }
+.site-header, .portfolio-section {
+  width: min(100% - 3rem, 61.5rem);
+  margin-inline: auto;
+}
+.site-header { padding-block: 2rem; gap: 1.5rem; justify-content: space-between; flex-wrap: wrap; }
+.home-link { gap: .75rem; font-size: 1.125rem; }
+.site-header nav { gap: .3rem 1rem; }
+.site-header nav, .resume-link { font-size: .9rem; }
+.resume-link { gap: .3rem; color: #c7a8ff; }
+.section-heading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; margin-bottom: 3rem; }
+.portfolio-section { padding-block: clamp(2rem, 6vw, 5rem); }
+.print-intro { display: none; }
+.site-footer { margin-top: auto; }
+#root { min-height: 100svh; display: flex; flex-direction: column; isolation: isolate; }
+#root::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(260px circle at var(--x, -500px) var(--y, -500px), #9465ff24, transparent);
+}
+.step-spark {
+  position: fixed;
+  pointer-events: none;
+  z-index: 50;
+  width: 12px;
+  height: 12px;
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+}
+
+@media (max-width: 920px) {
+  .site-header nav { order: 3; width: 100%; }
+}
+
+@media (max-width: 740px) {
+  .landing nav { align-items: flex-start; flex-direction: column; gap: .3rem; }
+  .landing h1 { flex-direction: column-reverse; align-items: flex-start; gap: .8rem; }
+  .landing h1 img { width: 3rem; }
+  .landing p { max-width: 35ch; }
+  .section-heading { margin-bottom: 2rem; }
+  .site-header { gap: .75rem; padding-block: 1rem; }
+  .site-header nav { column-gap: .85rem; }
+  .portfolio-section h2 { font-size: clamp(1.4rem, 6vw, 2rem); }
+}
+
+@layer components {
+  .profile-row {
+    display: grid;
+    align-items: start;
+    gap: 1.25rem;
+  }
+
+  .project-item:not(:first-child) { padding-top: 2.25rem; }
+  .project-item:not(:last-child) { padding-bottom: 2.25rem; }
+  .portfolio-section li::marker { color: #9ab4e8; }
+
+  .detail-list {
+    @apply text-[0.95rem] leading-7 text-starlight;
+  }
+
+  .detail-list li { display: inline; }
+  .detail-list li + li::before {
+    content: "·";
+    @apply mx-2 text-sapphire;
+  }
+
+  #hobbies h3 { font-size: 1.6rem; }
+
+  .piu-pad-wrap {
+    width: min(100%, 18rem);
+    justify-self: center;
+  }
+
+  .piu-pad {
+    @apply mx-auto grid max-w-60 grid-cols-3 gap-1.5 border border-orbitStrong bg-cosmos p-2;
+    background-image: radial-gradient(circle, transparent 48%, #413a63 48.5%, transparent 49%),
+      radial-gradient(circle, transparent 58%, #413a63 58.5%, transparent 59%);
+  }
+
+  .piu-spacer {
+    @apply m-auto h-1.5 w-1.5 rotate-45 bg-wisteria;
+  }
+
+  @media (min-width: 768px) {
+    .profile-row {
+      grid-template-columns: 30% minmax(0, 1fr);
+      column-gap: 6%;
+    }
+
+    .rhythm-row { align-items: center; }
+
+    .piu-pad-wrap {
+      grid-column: 1;
+      grid-row: 1;
+    }
+  }
+
+}
+
+@media (min-width: 768px) {
+  .hobby-gallery figure:first-child img { aspect-ratio: 3 / 2; }
 }
 
 .timeline-track {
@@ -192,18 +183,17 @@ a {
 }
 
 .timeline-card {
-  flex: 0 0 min(680px, 78vw);
+  flex: 0 0 100%;
   scroll-snap-align: start;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 767px) {
   .timeline-track {
     flex-direction: column;
     overflow-x: visible;
     scroll-snap-type: none;
     padding-bottom: 0;
-    border-left: 2px solid #413a63;
-    padding-left: 1.25rem;
+    gap: 2.5rem;
   }
 
   .timeline-card {
@@ -221,49 +211,65 @@ a {
 
 .piu-panel.is-active {
   transform: scale(0.95);
+  background-color: currentColor;
+}
+
+.piu-panel.is-active > * {
+  color: #08080e;
+}
+
+@keyframes step-out {
+  to { opacity: 0; transform: translateY(-10px); }
+}
+
+@keyframes step-in {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes violet-sweep {
+  from { background-position: center, 120% 50%; }
+  to { background-position: center, -20% 50%; }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  ::view-transition {
+    pointer-events: none;
+    background:
+      url("/step.svg") center / clamp(48px, 9vmin, 84px) no-repeat,
+      linear-gradient(115deg, #12111b 30%, #30224c 45%, #493475 50%, #232947 55%, #12111b 70%)
+        center / 220% 100% no-repeat;
+    background-color: #12111b;
+    animation: violet-sweep 520ms ease-in-out both;
+  }
+
+  ::view-transition-group(root) { animation: none; }
+  ::view-transition-old(root), ::view-transition-new(root) { mix-blend-mode: normal; }
+  ::view-transition-old(root) { animation: step-out 190ms ease-in both; }
+  ::view-transition-new(root) { animation: step-in 310ms 210ms cubic-bezier(.2,.75,.25,1) both; }
+
+  @supports not selector(::view-transition-old(root)) {
+    .portfolio-section:not([hidden]), .landing-copy {
+      animation: step-in 320ms ease-out both;
+    }
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  .astrolabe-ring {
-    animation: none !important;
-  }
-  *,
-  *::before,
-  *::after {
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
+  *, *::before, *::after { transition: none !important; }
+  #root::before { display: none; }
 }
 
 @media print {
-  body {
-    background: #ffffff !important;
-    color: #111111 !important;
-  }
-  .site-header,
-  .hero-backdrop::before,
-  .hero-astrolabe,
-  .hero-actions,
-  .scroll-cue,
-  .timeline-controls,
-  .timeline-hint,
-  .hobby-gallery,
-  .piu-pad-wrap,
-  .site-footer a {
-    display: none !important;
-  }
-  .timeline-track {
-    display: grid;
-    overflow: visible;
-  }
-  .timeline-card,
-  .project-item,
-  .edu-card {
-    break-inside: avoid;
-    background: #ffffff !important;
-    border-color: #cccccc !important;
-  }
+  body, #root { display: block; background: white !important; }
+  #root * { color: #111 !important; }
+  .print-intro, .portfolio-section[hidden] { display: block; }
+  .portfolio-section { width: 100%; padding: 1rem 0; }
+  .profile-row { grid-template-columns: 30% minmax(0, 1fr); }
+  .section-heading { margin-bottom: 1rem; }
+  h1, h2 { font-size: 1.5rem; }
+  .site-header, .landing, .site-footer, .timeline-controls, .timeline-hint,
+  .hobby-gallery, .piu-pad-wrap, #root::before, button { display: none !important; }
+  .timeline-track { display: grid; overflow: visible; }
+  .timeline-card, .project-item, .edu-card { break-inside: avoid; }
 }
