@@ -10,3 +10,9 @@ Full-stack TypeScript portfolio built with React, Vite, Tailwind CSS, and Expres
 - `npm run typecheck` — Type-check client, shared types, and server
 - `npm run build` — Build the Vite frontend (`dist/`) and Express server (`dist-server/`)
 - `npm start` — Serve the production build via Express
+
+## Vercel
+
+Deploy from the repository root. Vercel builds the Vite client into `dist/`.
+The function in `api/[route].ts` serves `/api/portfolio` and `/api/health` using
+the same Express routes as local development. No application secrets are required.

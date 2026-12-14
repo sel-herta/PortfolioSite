@@ -1,22 +1,13 @@
 import express from "express";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { PORTFOLIO_DATA } from "../shared/portfolio.js";
+import { createApi } from "./api.js";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 export function createApp() {
-  const app = express();
-  app.use(express.json());
-
-  app.get("/api/health", (_req, res) => {
-    res.json({ ok: true, timestamp: new Date().toISOString() });
-  });
-
-  app.get("/api/portfolio", (_req, res) => {
-    res.json(PORTFOLIO_DATA);
-  });
+  const app = createApi();
 
   if (process.env.NODE_ENV === "production") {
     // When compiled to dist-server/server/index.js, project root is two levels up
