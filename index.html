@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -8,6 +8,34 @@
     name="description"
     content="Portfolio of William Tu — Computer Science student at Oregon State University, former AWS EC2 Software Development Engineer Intern, and Top 20 global Pump It Up player."
   />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: "#08080e",
+            cosmos: "#11111d",
+            cosmosAlt: "#171728",
+            starlight: "#f3f0f8",
+            lavender: "#b5afc8",
+            orbit: "#28253e",
+            orbitStrong: "#413a63",
+            plum: "#563282",
+            plumHover: "#45276a",
+            wisteria: "#c9b8ea",
+            sapphire: "#9ab4e8",
+            gold: "#dfc278",
+            crimson: "#d96b86"
+          },
+          fontFamily: {
+            display: ['"Cormorant Garamond"', "Georgia", "serif"],
+            sans: ['"Karla"', "system-ui", "-apple-system", "sans-serif"]
+          }
+        }
+      }
+    };
+  </script>
   <style>
     @font-face {
       font-family: "Cormorant Garamond";
@@ -107,552 +135,118 @@
     }
 
     :root {
-      --bg: #08080e;
-      --surface: #11111d;
-      --surface-alt: #171728;
-      --ink: #f3f0f8;
-      --ink-muted: #b5afc8;
-      --border: #28253e;
-      --border-strong: #413a63;
-      --plum: #563282;
-      --plum-hover: #45276a;
-      --plum-tint: rgba(86, 50, 130, 0.28);
-      --sapphire: #9ab4e8;
-      --wisteria: #c9b8ea;
-      --gold: #dfc278;
-      --gold-tint: rgba(223, 194, 120, 0.14);
-      --max-width: 1080px;
-      --gutter: clamp(1.25rem, 4vw, 3rem);
-      --font-display: "Cormorant Garamond", Georgia, serif;
-      --font-sans: "Karla", system-ui, -apple-system, sans-serif;
-      --radius: 12px;
-      --radius-pill: 999px;
-    }
-
-    *,
-    *::before,
-    *::after {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
       color-scheme: dark;
     }
 
-    @media (prefers-reduced-motion: reduce) {
-      html {
-        scroll-behavior: auto;
-      }
-      *,
-      *::before,
-      *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
-        scroll-behavior: auto !important;
-      }
-    }
-
     body {
-      margin: 0;
-      background-color: var(--bg);
-      color: var(--ink);
-      font-family: var(--font-sans);
+      background-color: #08080e;
+      color: #f3f0f8;
+      font-family: "Karla", system-ui, -apple-system, sans-serif;
       font-size: 1rem;
       line-height: 1.65;
-      caret-color: var(--gold);
+      caret-color: #dfc278;
       -webkit-font-smoothing: antialiased;
     }
 
+    h1,
+    h2,
+    h3 {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      text-wrap: balance;
+    }
+
+    h1 {
+      font-size: clamp(3.4rem, 9vw, 6rem);
+      line-height: 0.98;
+      letter-spacing: -0.025em;
+    }
+
+    h2 {
+      font-size: clamp(2rem, 3.8vw, 2.75rem);
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+    }
+
+    h3 {
+      font-size: 1.5rem;
+      line-height: 1.25;
+    }
+
     ::selection {
-      background-color: var(--plum);
+      background-color: #563282;
       color: #ffffff;
     }
 
     a {
-      color: var(--wisteria);
       text-underline-offset: 0.2em;
     }
 
-    a:hover {
-      color: #ffffff;
-    }
-
     :focus-visible {
-      outline: 2px solid var(--gold);
+      outline: 2px solid #dfc278;
       outline-offset: 3px;
       border-radius: 4px;
     }
 
-    .icon {
-      width: 1em;
-      height: 1em;
-      flex: none;
-      display: inline-block;
-      vertical-align: -0.125em;
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
     }
 
-    .skip-link {
-      position: absolute;
-      left: -9999px;
-      top: 0;
-      background: var(--plum);
-      color: #ffffff;
-      padding: 0.65rem 1rem;
-      z-index: 100;
-      font-size: 0.9rem;
-      text-decoration: none;
-    }
-
-    .skip-link:focus {
-      left: 1rem;
-      top: 1rem;
-    }
-
-    .container {
-      width: 100%;
-      max-width: var(--max-width);
-      margin-inline: auto;
-      padding-inline: var(--gutter);
-    }
-
-    /* Header & Navigation */
-    .site-header {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      background-color: var(--bg);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .header-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      min-height: 4.25rem;
-      flex-wrap: wrap;
-      padding-top: 0.5rem;
-      padding-bottom: 0.5rem;
-    }
-
-    .brand {
-      font-family: var(--font-display);
-      font-size: 1.45rem;
-      font-weight: 700;
-      color: var(--ink);
-      text-decoration: none;
-      letter-spacing: -0.015em;
-    }
-
-    .nav-list {
-      display: flex;
-      align-items: center;
-      gap: clamp(0.85rem, 2.2vw, 1.5rem);
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      flex-wrap: wrap;
-    }
-
-    .nav-list a {
-      color: var(--ink-muted);
-      text-decoration: none;
-      font-size: 0.92rem;
-      font-weight: 500;
-      transition: color 150ms cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    .nav-list a:hover,
-    .nav-list a:focus-visible {
-      color: var(--ink);
-    }
-
-    .nav-resume {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      padding: 0.5rem 0.95rem;
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius-pill);
-      background-color: var(--surface);
-      color: var(--ink) !important;
-      font-weight: 600 !important;
-      transition: background-color 150ms cubic-bezier(0.16, 1, 0.3, 1), border-color 150ms cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    .nav-resume:hover {
-      background-color: var(--plum);
-      border-color: var(--wisteria);
-      color: #ffffff !important;
-    }
-
-    /* Section Spacing & Rules */
-    .section-block {
-      padding-top: clamp(3.75rem, 7vw, 5.5rem);
-      padding-bottom: clamp(3.75rem, 7vw, 5.5rem);
-    }
-
-    .section-rule {
-      border: 0;
-      border-top: 1px solid var(--border);
-      margin: 0 auto;
-      max-width: calc(var(--max-width) - (var(--gutter) * 2));
-      width: calc(100% - (var(--gutter) * 2));
-    }
-
-    h2 {
-      font-family: var(--font-display);
-      font-size: clamp(2rem, 3.8vw, 2.75rem);
-      font-weight: 600;
-      line-height: 1.12;
-      letter-spacing: -0.02em;
+    .text-balance {
       text-wrap: balance;
-      margin: 0 0 1.75rem;
-      color: var(--ink);
     }
 
-    h3 {
-      font-family: var(--font-display);
-      font-size: 1.5rem;
-      font-weight: 600;
-      line-height: 1.2;
-      text-wrap: balance;
-      margin: 0;
-      color: var(--ink);
-    }
-
-    /* Hero */
-    .hero {
-      position: relative;
-      overflow: hidden;
-      padding-top: clamp(5rem, 11vw, 8.5rem);
-      padding-bottom: clamp(4rem, 8vw, 6rem);
-    }
-
-    .hero::before {
+    .hero-backdrop::before {
       content: "";
       position: absolute;
       inset: 0;
       background-image:
-        linear-gradient(180deg, rgba(8, 8, 14, 0.42) 0%, rgba(8, 8, 14, 0.82) 66%, #08080e 100%),
-        linear-gradient(90deg, rgba(8, 8, 14, 0.88) 0%, rgba(8, 8, 14, 0.46) 58%, rgba(8, 8, 14, 0.8) 100%),
+        linear-gradient(180deg, rgba(8, 8, 14, 0.44) 0%, rgba(8, 8, 14, 0.84) 68%, #08080e 100%),
+        linear-gradient(90deg, rgba(8, 8, 14, 0.9) 0%, rgba(8, 8, 14, 0.5) 56%, rgba(8, 8, 14, 0.82) 100%),
         url("assets/HertaBG.jpg");
       background-size: cover;
       background-position: center 26%;
-      opacity: 0.68;
+      opacity: 0.66;
       pointer-events: none;
       z-index: 0;
     }
 
-    .hero .container {
-      position: relative;
-      z-index: 1;
-    }
-
-    .hero-name {
-      font-family: var(--font-display);
-      font-size: clamp(3.4rem, 9vw, 6rem);
-      font-weight: 700;
-      line-height: 0.98;
-      letter-spacing: -0.025em;
-      text-wrap: balance;
-      margin: 0 0 1.15rem;
-      color: var(--ink);
-    }
-
-    .hero-role {
-      font-size: clamp(1.125rem, 2.2vw, 1.4rem);
-      font-weight: 500;
-      color: var(--ink);
-      margin: 0 0 0.7rem;
-      max-width: 48ch;
-    }
-
-    .hero-focus {
-      font-size: 1.02rem;
-      color: var(--ink-muted);
-      margin: 0 0 2.25rem;
-      max-width: 58ch;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.9rem;
-      margin-bottom: 3rem;
-    }
-
-    .btn-primary,
-    .btn-secondary {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.8rem 1.45rem;
-      border-radius: var(--radius-pill);
-      font-size: 0.95rem;
-      font-weight: 600;
-      text-decoration: none;
-      cursor: pointer;
-      transition: background-color 150ms cubic-bezier(0.16, 1, 0.3, 1), border-color 150ms cubic-bezier(0.16, 1, 0.3, 1), color 150ms cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    .btn-primary {
-      background-color: var(--plum);
-      color: #ffffff;
-      border: 1px solid var(--border-strong);
-    }
-
-    .btn-primary:hover {
-      background-color: var(--plum-hover);
-      color: #ffffff;
-      border-color: var(--wisteria);
-    }
-
-    .btn-secondary {
-      background-color: var(--surface);
-      color: var(--ink);
-      border: 1px solid var(--border-strong);
-    }
-
-    .btn-secondary:hover {
-      border-color: var(--gold);
-      background-color: var(--surface-alt);
-      color: #ffffff;
-    }
-
-    .scroll-cue {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      font-size: 0.88rem;
-      font-weight: 500;
-      color: var(--ink-muted);
-      text-decoration: none;
-    }
-
-    .scroll-cue:hover {
-      color: var(--ink);
-    }
-
-    /* About */
-    .about-grid {
-      display: grid;
-      grid-template-columns: minmax(220px, 300px) 1fr;
-      gap: clamp(2rem, 5vw, 4rem);
-      align-items: start;
-    }
-
-    .about-facts {
-      margin: 0;
-      padding: 0;
-      list-style: none;
-      display: grid;
-      gap: 1rem;
-      border-top: 1px solid var(--border);
-      padding-top: 1.25rem;
-    }
-
-    .about-facts dt {
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: var(--sapphire);
-      margin-bottom: 0.2rem;
-    }
-
-    .about-facts dd {
-      margin: 0;
-      font-size: 0.95rem;
-      color: var(--ink-muted);
-    }
-
-    .about-copy {
-      max-width: 65ch;
-    }
-
-    .about-copy p {
-      margin: 0 0 1.2rem;
-      color: var(--ink);
-    }
-
-    .about-copy p:last-child {
-      margin-bottom: 0;
-    }
-
-    @media (max-width: 768px) {
-      .about-grid {
-        grid-template-columns: 1fr;
+    @keyframes orbit-spin {
+      from {
+        transform: rotate(0deg);
+      }
+      to {
+        transform: rotate(360deg);
       }
     }
 
-    /* Experience — Sideways Timeline on Desktop, Vertical on Mobile */
-    .experience-header {
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 1rem;
-      flex-wrap: wrap;
-      margin-bottom: 1.75rem;
+    .astrolabe-ring {
+      transform-origin: center;
+      animation: orbit-spin 90s linear infinite;
     }
 
-    .experience-header h2 {
-      margin-bottom: 0;
-    }
-
-    .timeline-controls {
-      display: flex;
-      align-items: center;
-      gap: 0.65rem;
-    }
-
-    .timeline-status {
-      font-size: 0.88rem;
-      font-variant-numeric: tabular-nums;
-      color: var(--ink-muted);
-      margin-right: 0.35rem;
-    }
-
-    .timeline-btn {
-      appearance: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      background: var(--surface);
-      color: var(--ink);
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius-pill);
-      padding: 0.5rem 0.95rem;
-      font-family: var(--font-sans);
-      font-size: 0.88rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: border-color 150ms cubic-bezier(0.16, 1, 0.3, 1), background-color 150ms cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    .timeline-btn:hover:not(:disabled) {
-      border-color: var(--wisteria);
-      background: var(--plum);
-      color: #ffffff;
-    }
-
-    .timeline-btn:disabled {
-      opacity: 0.4;
-      cursor: not-allowed;
-    }
-
+    /* Sideways scroll-snap timeline on desktop, vertical timeline on small screens */
     .timeline-track {
       display: flex;
       gap: 1.5rem;
       overflow-x: auto;
       scroll-snap-type: x mandatory;
       padding-bottom: 1rem;
-      scrollbar-color: var(--border-strong) transparent;
+      scrollbar-color: #413a63 transparent;
       scrollbar-width: thin;
     }
 
     .timeline-card {
       flex: 0 0 min(680px, 78vw);
       scroll-snap-align: start;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: clamp(1.5rem, 3vw, 2.25rem);
-      display: flex;
-      flex-direction: column;
-      gap: 1.15rem;
-    }
-
-    .timeline-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 0.75rem 1.5rem;
-      flex-wrap: wrap;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 1rem;
-    }
-
-    .timeline-brand {
-      display: flex;
-      align-items: center;
-      gap: 0.95rem;
-      min-width: 0;
-    }
-
-    .org-badge {
-      width: 48px;
-      height: 48px;
-      flex: none;
-      border-radius: 10px;
-      background-color: var(--ink);
-      padding: 7px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .org-badge img {
-      display: block;
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-    }
-
-    .timeline-org {
-      font-family: var(--font-display);
-      font-size: 1.6rem;
-      font-weight: 700;
-      margin: 0;
-      color: var(--ink);
-    }
-
-    .timeline-role {
-      font-size: 0.98rem;
-      font-weight: 500;
-      color: var(--wisteria);
-      margin: 0.25rem 0 0;
-    }
-
-    .timeline-meta {
-      text-align: right;
-      font-size: 0.88rem;
-      font-variant-numeric: tabular-nums;
-      color: var(--ink-muted);
-      line-height: 1.5;
-    }
-
-    .timeline-bullets {
-      margin: 0;
-      padding-left: 1.2rem;
-      display: grid;
-      gap: 0.7rem;
-      max-width: 65ch;
-    }
-
-    .timeline-bullets li {
-      color: var(--ink);
-    }
-
-    .timeline-hint {
-      margin: 0.5rem 0 0;
-      font-size: 0.85rem;
-      color: var(--ink-muted);
     }
 
     @media (max-width: 768px) {
-      .timeline-controls,
-      .timeline-hint {
-        display: none;
-      }
-
       .timeline-track {
         flex-direction: column;
         overflow-x: visible;
         scroll-snap-type: none;
         padding-bottom: 0;
-        border-left: 2px solid var(--border-strong);
+        border-left: 2px solid #413a63;
         padding-left: 1.25rem;
       }
 
@@ -660,357 +254,45 @@
         flex: 1 1 auto;
         width: 100%;
       }
+    }
 
-      .timeline-meta {
-        text-align: left;
+    .piu-panel {
+      transition: transform 120ms cubic-bezier(0.16, 1, 0.3, 1), background-color 120ms cubic-bezier(0.16, 1, 0.3, 1), border-color 120ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .piu-panel.is-active {
+      transform: scale(0.95);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
       }
-    }
-
-    /* Education & Skills */
-    .edu-layout {
-      display: grid;
-      grid-template-columns: 1.05fr 1fr;
-      gap: clamp(2rem, 4.5vw, 3.5rem);
-      align-items: start;
-    }
-
-    .edu-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1.75rem;
-    }
-
-    .edu-school {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 1rem;
-      flex-wrap: wrap;
-      margin-bottom: 0.4rem;
-    }
-
-    .edu-degree {
-      font-weight: 500;
-      margin: 0 0 0.7rem;
-      color: var(--ink);
-    }
-
-    .edu-facts {
-      font-size: 0.92rem;
-      font-variant-numeric: tabular-nums;
-      color: var(--sapphire);
-      margin: 0 0 1.25rem;
-    }
-
-    .tag-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      list-style: none;
-      margin: 0;
-      padding: 0;
-    }
-
-    .tag {
-      font-size: 0.84rem;
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      color: var(--ink);
-      padding: 0.35rem 0.7rem;
-      border-radius: 6px;
-    }
-
-    .skills-groups {
-      display: grid;
-      gap: 1.35rem;
-    }
-
-    .skill-row-label {
-      font-size: 0.84rem;
-      font-weight: 600;
-      color: var(--ink-muted);
-      margin: 0 0 0.55rem;
-    }
-
-    @media (max-width: 820px) {
-      .edu-layout {
-        grid-template-columns: 1fr;
+      .astrolabe-ring {
+        animation: none !important;
       }
-    }
-
-    /* Projects — Editorial Rows (no placeholder boxes) */
-    .project-list {
-      display: grid;
-      gap: 1.5rem;
-    }
-
-    .project-item {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: clamp(1.5rem, 3vw, 2rem);
-      display: grid;
-      grid-template-columns: minmax(180px, 0.42fr) 1fr;
-      gap: 1.25rem 2.25rem;
-      align-items: start;
-    }
-
-    .project-aside {
-      display: flex;
-      flex-direction: column;
-      gap: 0.65rem;
-    }
-
-    .project-date {
-      font-size: 0.88rem;
-      font-variant-numeric: tabular-nums;
-      color: var(--ink-muted);
-    }
-
-    .project-content {
-      display: flex;
-      flex-direction: column;
-      gap: 0.9rem;
-    }
-
-    .award-pill {
-      display: inline-block;
-      align-self: flex-start;
-      background: var(--plum-tint);
-      border: 1px solid var(--border-strong);
-      color: var(--ink);
-      font-size: 0.84rem;
-      font-weight: 600;
-      padding: 0.35rem 0.75rem;
-      border-radius: var(--radius-pill);
-    }
-
-    .award-pill--gold {
-      background: var(--gold-tint);
-      border-color: rgba(223, 194, 120, 0.45);
-      color: var(--gold);
-    }
-
-    .project-summary {
-      margin: 0;
-      color: var(--ink);
-      max-width: 65ch;
-    }
-
-    .project-highlights {
-      margin: 0;
-      padding-left: 1.15rem;
-      font-size: 0.95rem;
-      color: var(--ink-muted);
-      display: grid;
-      gap: 0.45rem;
-      max-width: 65ch;
-    }
-
-    .project-footer {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 1rem;
-      flex-wrap: wrap;
-      padding-top: 0.5rem;
-    }
-
-    .project-link {
-      font-weight: 600;
-      font-size: 0.94rem;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-    }
-
-    .project-link:hover {
-      text-decoration: underline;
-    }
-
-    @media (max-width: 768px) {
-      .project-item {
-        grid-template-columns: 1fr;
+      *,
+      *::before,
+      *::after {
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
       }
-    }
-
-    /* Hobbies — Rhythm Games & The Herta Diptych */
-    .hobbies-intro {
-      display: grid;
-      grid-template-columns: 1.2fr 0.9fr;
-      gap: clamp(1.5rem, 4vw, 3rem);
-      align-items: start;
-      margin-bottom: 2.25rem;
-    }
-
-    .hobby-lead {
-      display: flex;
-      flex-direction: column;
-      gap: 0.85rem;
-    }
-
-    .hobby-lead p {
-      margin: 0;
-      color: var(--ink-muted);
-      max-width: 62ch;
-    }
-
-    .hobby-lead p strong {
-      color: var(--ink);
-    }
-
-    .hobby-note {
-      border-left: 2px solid var(--border-strong);
-      padding-left: 1.25rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.65rem;
-    }
-
-    .hobby-note p {
-      margin: 0;
-      font-size: 0.95rem;
-      color: var(--ink-muted);
-    }
-
-    .hobby-note p strong {
-      color: var(--ink);
-    }
-
-    .hobby-gallery {
-      display: grid;
-      grid-template-columns: 1.48fr 0.9fr;
-      gap: 1.5rem;
-      align-items: stretch;
-    }
-
-    .art-card {
-      margin: 0;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .art-frame {
-      background: var(--bg);
-      flex: 1 1 auto;
-      overflow: hidden;
-    }
-
-    .art-frame img {
-      display: block;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .art-frame--landscape {
-      aspect-ratio: 16 / 10;
-    }
-
-    .art-frame--portrait {
-      aspect-ratio: 3 / 4;
-    }
-
-    .art-frame--portrait img {
-      object-position: center top;
-    }
-
-    .art-caption {
-      padding: 0.9rem 1.15rem;
-      border-top: 1px solid var(--border);
-      font-size: 0.86rem;
-      color: var(--ink-muted);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.75rem;
-      flex-wrap: wrap;
-    }
-
-    .art-caption strong {
-      color: var(--ink);
-      font-weight: 600;
-    }
-
-    @media (max-width: 820px) {
-      .hobbies-intro,
-      .hobby-gallery {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    /* Contact / Footer */
-    .contact-box {
-      max-width: 62ch;
-    }
-
-    .contact-box p {
-      margin: 0;
-      color: var(--ink-muted);
-    }
-
-    .contact-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.9rem 1.75rem;
-      list-style: none;
-      margin: 1.75rem 0 0;
-      padding: 0;
-    }
-
-    .contact-links a {
-      font-weight: 600;
-      font-size: 0.98rem;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-    }
-
-    .site-footer {
-      border-top: 1px solid var(--border);
-      padding-top: 1.75rem;
-      padding-bottom: 1.75rem;
-      font-size: 0.88rem;
-      color: var(--ink-muted);
-    }
-
-    .footer-inner {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 1rem;
-      flex-wrap: wrap;
-    }
-
-    .back-to-top {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      text-decoration: none;
-    }
-
-    .back-to-top:hover {
-      text-decoration: underline;
     }
 
     @media print {
       body {
-        background: #ffffff;
-        color: #111111;
+        background: #ffffff !important;
+        color: #111111 !important;
       }
       .site-header,
-      .hero::before,
+      .hero-backdrop::before,
+      .hero-astrolabe,
       .hero-actions,
       .scroll-cue,
       .timeline-controls,
       .timeline-hint,
       .hobby-gallery,
+      .piu-pad-wrap,
       .site-footer a {
         display: none !important;
       }
@@ -1022,31 +304,41 @@
       .project-item,
       .edu-card {
         break-inside: avoid;
-        background: #ffffff;
-        border-color: #cccccc;
+        background: #ffffff !important;
+        border-color: #cccccc !important;
       }
     }
   </style>
 </head>
-<body id="top">
-  <a class="skip-link" href="#main-content">Skip to main content</a>
+<body id="top" class="bg-obsidian text-starlight font-sans text-base leading-relaxed">
+  <a
+    href="#main-content"
+    class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-plum focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-white"
+  >
+    Skip to main content
+  </a>
 
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand" href="#top">William Tu</a>
+  <header class="site-header sticky top-0 z-40 border-b border-orbit bg-obsidian">
+    <div class="mx-auto flex min-h-[4.25rem] max-w-[1080px] flex-wrap items-center justify-between gap-4 px-5 py-2 sm:px-8 lg:px-12">
+      <a href="#top" class="font-display text-2xl font-bold tracking-tight text-starlight no-underline">
+        William Tu
+      </a>
       <nav aria-label="Primary navigation">
-        <ul class="nav-list">
-          <li><a href="#about">About</a></li>
-          <li><a href="#experience">Experience</a></li>
-          <li><a href="#education">Education</a></li>
-          <li><a href="#projects">Projects</a></li>
-          <li><a href="#hobbies">Hobbies</a></li>
-          <li><a href="#contact">Contact</a></li>
+        <ul class="flex flex-wrap items-center gap-x-5 gap-y-2 text-[0.92rem] font-medium">
+          <li><a href="#about" class="text-lavender no-underline transition hover:text-starlight">About</a></li>
+          <li><a href="#experience" class="text-lavender no-underline transition hover:text-starlight">Experience</a></li>
+          <li><a href="#education" class="text-lavender no-underline transition hover:text-starlight">Education</a></li>
+          <li><a href="#projects" class="text-lavender no-underline transition hover:text-starlight">Projects</a></li>
+          <li><a href="#hobbies" class="text-lavender no-underline transition hover:text-starlight">Hobbies</a></li>
+          <li><a href="#contact" class="text-lavender no-underline transition hover:text-starlight">Contact</a></li>
           <li>
-            <!-- Replace href with hosted PDF URL when deployed -->
-            <a class="nav-resume" href="#resume-action" data-resume-trigger>
+            <a
+              href="#resume-action"
+              data-resume-trigger
+              class="inline-flex items-center gap-1.5 rounded-full border border-orbitStrong bg-cosmos px-4 py-1.5 font-semibold text-starlight no-underline transition hover:border-wisteria hover:bg-plum hover:text-white"
+            >
               <span>Resume</span>
-              <svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <svg class="h-4 w-4 shrink-0" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M5 11L11 5M6 5h5v5" />
               </svg>
             </a>
@@ -1058,23 +350,51 @@
 
   <main id="main-content">
     <!-- Hero -->
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="container">
-        <h1 id="hero-title" class="hero-name">William Tu</h1>
-        <p class="hero-role">
+    <section class="hero-backdrop relative overflow-hidden pt-20 pb-16 sm:pt-28 sm:pb-24" aria-labelledby="hero-title">
+      <!-- Herta / Simulated Universe celestial astrolabe motif -->
+      <div class="hero-astrolabe pointer-events-none absolute right-[-6rem] top-1/2 hidden -translate-y-1/2 opacity-40 lg:block" aria-hidden="true">
+        <svg class="h-[460px] w-[460px]" viewBox="0 0 400 400" fill="none">
+          <circle cx="200" cy="200" r="180" stroke="#413a63" stroke-width="1" />
+          <circle cx="200" cy="200" r="142" stroke="#dfc278" stroke-opacity="0.45" stroke-width="1" stroke-dasharray="4 8" class="astrolabe-ring" />
+          <ellipse cx="200" cy="200" rx="164" ry="72" transform="rotate(-24 200 200)" stroke="#9ab4e8" stroke-opacity="0.4" stroke-width="1" />
+          <ellipse cx="200" cy="200" rx="164" ry="72" transform="rotate(24 200 200)" stroke="#c9b8ea" stroke-opacity="0.32" stroke-width="1" />
+          <line x1="200" y1="12" x2="200" y2="388" stroke="#28253e" stroke-width="1" />
+          <line x1="12" y1="200" x2="388" y2="200" stroke="#28253e" stroke-width="1" />
+          <circle cx="200" cy="58" r="3" fill="#dfc278" />
+          <circle cx="316" cy="134" r="2.5" fill="#9ab4e8" />
+          <circle cx="96" cy="284" r="2.5" fill="#c9b8ea" />
+        </svg>
+      </div>
+
+      <div class="relative z-10 mx-auto max-w-[1080px] px-5 sm:px-8 lg:px-12">
+        <h1 id="hero-title" class="text-balance font-display text-[clamp(3.4rem,9vw,6rem)] font-bold leading-[0.98] tracking-[-0.025em] text-starlight">
+          William Tu
+        </h1>
+        <p class="mt-5 max-w-[48ch] text-lg font-medium text-starlight sm:text-xl">
           Computer Science Student at Oregon State University &amp; Former AWS Software Development Engineer Intern
         </p>
-        <p class="hero-focus">
+        <p class="mt-2.5 max-w-[58ch] text-base text-lavender sm:text-[1.05rem]">
           Interested in backend systems, cloud infrastructure, and building full-stack web applications.
         </p>
-        <div class="hero-actions">
-          <a class="btn-primary" href="#projects">View Selected Projects</a>
-          <a class="btn-secondary" href="#resume-action" data-resume-trigger>
+
+        <div class="hero-actions mt-9 mb-12 flex flex-wrap items-center gap-3.5">
+          <a
+            href="#projects"
+            class="inline-flex items-center gap-2 rounded-full border border-orbitStrong bg-plum px-6 py-3 text-[0.95rem] font-semibold text-white no-underline transition hover:border-wisteria hover:bg-plumHover"
+          >
+            View Selected Projects
+          </a>
+          <a
+            href="#resume-action"
+            data-resume-trigger
+            class="inline-flex items-center gap-2 rounded-full border border-orbitStrong bg-cosmos px-6 py-3 text-[0.95rem] font-semibold text-starlight no-underline transition hover:border-gold hover:bg-cosmosAlt hover:text-white"
+          >
             Open Resume (PDF / Print)
           </a>
         </div>
-        <a class="scroll-cue" href="#about">
-          <svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+
+        <a href="#about" class="scroll-cue inline-flex items-center gap-2 text-sm font-medium text-lavender no-underline transition hover:text-starlight">
+          <svg class="h-4 w-4 shrink-0" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M8 3v10M4 9l4 4 4-4" />
           </svg>
           <span>Scroll to explore</span>
@@ -1082,32 +402,34 @@
       </div>
     </section>
 
-    <hr class="section-rule" />
+    <hr class="mx-auto w-[calc(100%-2.5rem)] max-w-[calc(1080px-6rem)] border-0 border-t border-orbit sm:w-[calc(100%-4rem)]" />
 
     <!-- About -->
-    <section id="about" class="section-block" aria-labelledby="about-heading">
-      <div class="container">
-        <h2 id="about-heading">About</h2>
-        <div class="about-grid">
-          <dl class="about-facts">
+    <section id="about" class="py-16 sm:py-20" aria-labelledby="about-heading">
+      <div class="mx-auto max-w-[1080px] px-5 sm:px-8 lg:px-12">
+        <h2 id="about-heading" class="text-balance font-display text-[clamp(2rem,3.8vw,2.75rem)] font-semibold leading-tight tracking-[-0.02em] text-starlight mb-7">
+          About
+        </h2>
+        <div class="grid items-start gap-8 md:grid-cols-[minmax(220px,300px)_1fr] md:gap-14">
+          <dl class="grid gap-4 border-t border-orbit pt-5">
             <div>
-              <dt>Education</dt>
-              <dd>Oregon State University (Expected Dec 2027)</dd>
+              <dt class="mb-0.5 text-xs font-semibold text-sapphire">Education</dt>
+              <dd class="text-[0.95rem] text-lavender">Oregon State University (Expected Dec 2027)</dd>
             </div>
             <div>
-              <dt>Locations</dt>
-              <dd>Corvallis &amp; Salem, OR · Seattle, WA</dd>
+              <dt class="mb-0.5 text-xs font-semibold text-sapphire">Locations</dt>
+              <dd class="text-[0.95rem] text-lavender">Corvallis &amp; Salem, OR · Seattle, WA</dd>
             </div>
             <div>
-              <dt>Profiles</dt>
-              <dd>
-                <a href="https://github.com/sel-herta" target="_blank" rel="noopener noreferrer">GitHub</a> ·
-                <a href="https://linkedin.com/in/william-tu-sel" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+              <dt class="mb-0.5 text-xs font-semibold text-sapphire">Profiles</dt>
+              <dd class="text-[0.95rem] text-lavender">
+                <a href="https://github.com/sel-herta" target="_blank" rel="noopener noreferrer" class="text-wisteria hover:text-white">GitHub</a> ·
+                <a href="https://linkedin.com/in/william-tu-sel" target="_blank" rel="noopener noreferrer" class="text-wisteria hover:text-white">LinkedIn</a>
               </dd>
             </div>
           </dl>
 
-          <div class="about-copy">
+          <div class="max-w-[65ch] space-y-5 text-starlight">
             <p>
               I’m a Computer Science student at Oregon State University (with a Mathematics minor) who’s just genuinely
               interested in backend and infrastructure work. Outside of school and programming, I spend a lot of my free
@@ -1123,24 +445,36 @@
       </div>
     </section>
 
-    <hr class="section-rule" />
+    <hr class="mx-auto w-[calc(100%-2.5rem)] max-w-[calc(1080px-6rem)] border-0 border-t border-orbit sm:w-[calc(100%-4rem)]" />
 
     <!-- Experience (Sideways-scrolling on desktop, vertical on mobile) -->
-    <section id="experience" class="section-block" aria-labelledby="experience-heading">
-      <div class="container">
-        <div class="experience-header">
-          <h2 id="experience-heading">Experience</h2>
-          <div class="timeline-controls" aria-label="Timeline navigation controls">
-            <span class="timeline-status" id="timeline-status" aria-live="polite">1 of 2</span>
-            <button type="button" class="timeline-btn" id="timeline-prev" aria-label="Previous experience card">
-              <svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <section id="experience" class="py-16 sm:py-20" aria-labelledby="experience-heading">
+      <div class="mx-auto max-w-[1080px] px-5 sm:px-8 lg:px-12">
+        <div class="mb-7 flex flex-wrap items-end justify-between gap-4">
+          <h2 id="experience-heading" class="text-balance font-display text-[clamp(2rem,3.8vw,2.75rem)] font-semibold leading-tight tracking-[-0.02em] text-starlight">
+            Experience
+          </h2>
+          <div class="timeline-controls hidden items-center gap-2.5 md:flex" aria-label="Timeline navigation controls">
+            <span id="timeline-status" class="tabular-nums mr-1.5 text-sm text-lavender" aria-live="polite">1 of 2</span>
+            <button
+              type="button"
+              id="timeline-prev"
+              aria-label="Previous experience card"
+              class="inline-flex items-center gap-1.5 rounded-full border border-orbitStrong bg-cosmos px-4 py-2 text-sm font-semibold text-starlight transition hover:border-wisteria hover:bg-plum hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
+            >
+              <svg class="h-4 w-4 shrink-0" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M13 8H3M7 4L3 8l4 4" />
               </svg>
               <span>Prev</span>
             </button>
-            <button type="button" class="timeline-btn" id="timeline-next" aria-label="Next experience card">
+            <button
+              type="button"
+              id="timeline-next"
+              aria-label="Next experience card"
+              class="inline-flex items-center gap-1.5 rounded-full border border-orbitStrong bg-cosmos px-4 py-2 text-sm font-semibold text-starlight transition hover:border-wisteria hover:bg-plum hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
+            >
               <span>Next</span>
-              <svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <svg class="h-4 w-4 shrink-0" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M3 8h10M9 4l4 4-4 4" />
               </svg>
             </button>
@@ -1148,32 +482,32 @@
         </div>
 
         <div
-          class="timeline-track"
           id="timeline-track"
           tabindex="0"
           role="region"
           aria-label="Work experience timeline (scroll sideways or use arrow keys)"
+          class="timeline-track"
         >
           <!-- Role 1: AWS -->
-          <article class="timeline-card" data-timeline-card>
-            <div class="timeline-top">
-              <div class="timeline-brand">
-                <div class="org-badge">
-                  <img src="assets/aws-logo.svg" alt="AWS logo" />
+          <article class="timeline-card flex flex-col gap-5 rounded-xl border border-orbit bg-cosmos p-6 sm:p-9" data-timeline-card>
+            <div class="flex flex-wrap items-start justify-between gap-x-6 gap-y-3 border-b border-orbit pb-4">
+              <div class="flex min-w-0 items-center gap-4">
+                <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-[10px] bg-starlight p-2">
+                  <img src="assets/aws-logo.svg" alt="AWS logo" class="block h-full w-full object-contain" />
                 </div>
                 <div>
-                  <h3 class="timeline-org">AWS (Amazon Web Services)</h3>
-                  <p class="timeline-role">
+                  <h3 class="font-display text-2xl font-bold leading-snug text-starlight">AWS (Amazon Web Services)</h3>
+                  <p class="mt-0.5 text-[0.98rem] font-medium text-wisteria">
                     Software Development Engineer Intern, Managed Infrastructure Modeling, EC2
                   </p>
                 </div>
               </div>
-              <div class="timeline-meta">
+              <div class="tabular-nums text-left text-sm leading-snug text-lavender md:text-right">
                 <div>Sep 2026 – Dec 2026</div>
                 <div>Seattle, WA</div>
               </div>
             </div>
-            <ul class="timeline-bullets">
+            <ul class="grid max-w-[65ch] list-disc gap-3 pl-5 text-starlight">
               <li>
                 Eliminated every manual AWS resource ownership step for internal teams, shipping 17 code changes across
                 15 codebases with 3 partner teams, by building a service feature (on a team of 12) that lets engineers
@@ -1196,23 +530,23 @@
           </article>
 
           <!-- Role 2: Chemeketa Community College -->
-          <article class="timeline-card" data-timeline-card>
-            <div class="timeline-top">
-              <div class="timeline-brand">
-                <div class="org-badge">
-                  <img src="assets/chemeketa-icon.svg" alt="Chemeketa Community College icon" />
+          <article class="timeline-card flex flex-col gap-5 rounded-xl border border-orbit bg-cosmos p-6 sm:p-9" data-timeline-card>
+            <div class="flex flex-wrap items-start justify-between gap-x-6 gap-y-3 border-b border-orbit pb-4">
+              <div class="flex min-w-0 items-center gap-4">
+                <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-[10px] bg-starlight p-1.5">
+                  <img src="assets/chemeketa-icon.svg" alt="Chemeketa Community College icon" class="block h-full w-full object-contain" />
                 </div>
                 <div>
-                  <h3 class="timeline-org">Chemeketa Community College</h3>
-                  <p class="timeline-role">CS &amp; Math Tutor</p>
+                  <h3 class="font-display text-2xl font-bold leading-snug text-starlight">Chemeketa Community College</h3>
+                  <p class="mt-0.5 text-[0.98rem] font-medium text-wisteria">CS &amp; Math Tutor</p>
                 </div>
               </div>
-              <div class="timeline-meta">
+              <div class="tabular-nums text-left text-sm leading-snug text-lavender md:text-right">
                 <div>Sep 2024 – May 2025</div>
                 <div>Salem, OR</div>
               </div>
             </div>
-            <ul class="timeline-bullets">
+            <ul class="grid max-w-[65ch] list-disc gap-3 pl-5 text-starlight">
               <li>
                 Supported 30+ students in Data Structures, Algorithms, and Calculus by building individual study plans
                 around where each student was stuck.
@@ -1224,73 +558,75 @@
             </ul>
           </article>
         </div>
-        <p class="timeline-hint">
+        <p class="timeline-hint mt-2 hidden text-sm text-lavender md:block">
           Scroll sideways, use Prev / Next, or focus the timeline and press Left / Right arrow keys.
         </p>
       </div>
     </section>
 
-    <hr class="section-rule" />
+    <hr class="mx-auto w-[calc(100%-2.5rem)] max-w-[calc(1080px-6rem)] border-0 border-t border-orbit sm:w-[calc(100%-4rem)]" />
 
     <!-- Education & Technical Skills -->
-    <section id="education" class="section-block" aria-labelledby="education-heading">
-      <div class="container">
-        <h2 id="education-heading">Education &amp; Skills</h2>
-        <div class="edu-layout">
-          <div class="edu-card">
-            <div class="edu-school">
-              <h3>Oregon State University</h3>
-              <span class="project-date">Corvallis, OR</span>
+    <section id="education" class="py-16 sm:py-20" aria-labelledby="education-heading">
+      <div class="mx-auto max-w-[1080px] px-5 sm:px-8 lg:px-12">
+        <h2 id="education-heading" class="text-balance font-display text-[clamp(2rem,3.8vw,2.75rem)] font-semibold leading-tight tracking-[-0.02em] text-starlight mb-7">
+          Education &amp; Skills
+        </h2>
+        <div class="grid items-start gap-8 lg:grid-cols-[1.05fr_1fr] lg:gap-14">
+          <div class="edu-card rounded-xl border border-orbit bg-cosmos p-7">
+            <div class="mb-1.5 flex flex-wrap items-baseline justify-between gap-4">
+              <h3 class="font-display text-2xl font-semibold text-starlight">Oregon State University</h3>
+              <span class="tabular-nums text-sm text-lavender">Corvallis, OR</span>
             </div>
-            <p class="edu-degree">Bachelor of Computer Science, Minor in Mathematics</p>
-            <p class="edu-facts">Sep 2025 – Expected Dec 2027 · GPA: 3.84 / 4.0</p>
-            <p class="skill-row-label">Key Classes</p>
-            <ul class="tag-list">
-              <li class="tag">Data Structures and Algorithms</li>
-              <li class="tag">Operating Systems</li>
-              <li class="tag">Artificial Intelligence / Machine Learning</li>
+            <p class="mb-2.5 font-medium text-starlight">Bachelor of Computer Science, Minor in Mathematics</p>
+            <p class="tabular-nums mb-5 text-sm text-sapphire">Sep 2025 – Expected Dec 2027 · GPA: 3.84 / 4.0</p>
+            <p class="mb-2.5 text-sm font-semibold text-lavender">Key Classes</p>
+            <ul class="flex flex-wrap gap-2" aria-label="Relevant coursework">
+              <li class="rounded-md border border-orbit bg-cosmosAlt px-3 py-1.5 text-sm text-starlight">Data Structures and Algorithms</li>
+              <li class="rounded-md border border-orbit bg-cosmosAlt px-3 py-1.5 text-sm text-starlight">Operating Systems</li>
+              <li class="rounded-md border border-orbit bg-cosmosAlt px-3 py-1.5 text-sm text-starlight">Artificial Intelligence / Machine Learning</li>
             </ul>
           </div>
 
-          <div class="skills-groups" aria-label="Technical skills">
+          <div class="grid gap-5" aria-label="Technical skills">
             <div>
-              <p class="skill-row-label">Languages</p>
-              <ul class="tag-list">
-                <li class="tag">JavaScript</li>
-                <li class="tag">TypeScript</li>
-                <li class="tag">C++</li>
-                <li class="tag">C</li>
-                <li class="tag">Python</li>
-                <li class="tag">Lua</li>
-                <li class="tag">SQL</li>
-                <li class="tag">Ruby</li>
+              <p class="mb-2 text-sm font-semibold text-lavender">Languages</p>
+              <ul class="flex flex-wrap gap-2">
+                <li class="rounded-md border border-orbit bg-cosmosAlt px-3 py-1.5 text-sm text-starlight">JavaScript</li>
+                <li class="rounded-md border border-orbit bg-cosmosAlt px-3 py-1.5 text-sm text-starlight">TypeScript</li>
+                <li class="rounded-md border border-orbit bg-cosmosAlt px-3 py-1.5 text-sm text-starlight">C++</li>
+                <li class="rounded-md border border-orbit bg-cosmosAlt px-3 py-1.5 text-sm text-starlight">C</li>
+                <li class="rounded-md border border-orbit bg-cosmosAlt px-3 py-1.5 text-sm text-starlight">Python</li>
+                <li class="rounded-md border border-orbit bg-cosmosAlt px-3 py-1.5 text-sm text-starlight">Lua</li>
+                <li class="rounded-md border border-orbit bg-cosmosAlt px-3 py-1.5 text-sm text-starlight">SQL</li>
+                <li class="rounded-md border border-orbit bg-cosmosAlt px-3 py-1.5 text-sm text-starlight">Ruby</li>
               </ul>
             </div>
             <div>
-              <p class="skill-row-label">Backend &amp; Frontend</p>
-              <ul class="tag-list">
-                <li class="tag">Node.js</li>
-                <li class="tag">Express</li>
-                <li class="tag">Supabase</li>
-                <li class="tag">MongoDB</li>
-                <li class="tag">REST APIs</li>
-                <li class="tag">Flask</li>
-                <li class="tag">React</li>
-                <li class="tag">HTML</li>
-                <li class="tag">CSS</li>
+              <p class="mb-2 text-sm font-semibold text-lavender">Backend &amp; Frontend</p>
+              <ul class="flex flex-wrap gap-2">
+                <li class="rounded-md border border-orbit bg-cosmosAlt px-3 py-1.5 text-sm text-starlight">Node.js</li>
+                <li class="rounded-md border border-orbit bg-cosmosAlt px-3 py-1.5 text-sm text-starlight">Express</li>
+                <li class="rounded-md border border-orbit bg-cosmosAlt px-3 py-1.5 text-sm text-starlight">Supabase</li>
+                <li class="rounded-md border border-orbit bg-cosmosAlt px-3 py-1.5 text-sm text-starlight">MongoDB</li>
+                <li class="rounded-md border border-orbit bg-cosmosAlt px-3 py-1.5 text-sm text-starlight">REST APIs</li>
+                <li class="rounded-md border border-orbit bg-cosmosAlt px-3 py-1.5 text-sm text-starlight">Flask</li>
+                <li class="rounded-md border border-orbit bg-cosmosAlt px-3 py-1.5 text-sm text-starlight">React</li>
+                <li class="rounded-md border border-orbit bg-cosmosAlt px-3 py-1.5 text-sm text-starlight">HTML</li>
+                <li class="rounded-md border border-orbit bg-cosmosAlt px-3 py-1.5 text-sm text-starlight">CSS</li>
               </ul>
             </div>
             <div>
-              <p class="skill-row-label">Developer Tools &amp; AI-Assisted Development</p>
-              <ul class="tag-list">
-                <li class="tag">Git/GitHub</li>
-                <li class="tag">CI/CD</li>
-                <li class="tag">Linux</li>
-                <li class="tag">VS Code</li>
-                <li class="tag">Kiro Crew (agent orchestration)</li>
-                <li class="tag">AI coding assistants</li>
-                <li class="tag">Prompt engineering</li>
-                <li class="tag">Gemini API</li>
+              <p class="mb-2 text-sm font-semibold text-lavender">Developer Tools &amp; AI-Assisted Development</p>
+              <ul class="flex flex-wrap gap-2">
+                <li class="rounded-md border border-orbit bg-cosmosAlt px-3 py-1.5 text-sm text-starlight">Git/GitHub</li>
+                <li class="rounded-md border border-orbit bg-cosmosAlt px-3 py-1.5 text-sm text-starlight">CI/CD</li>
+                <li class="rounded-md border border-orbit bg-cosmosAlt px-3 py-1.5 text-sm text-starlight">Linux</li>
+                <li class="rounded-md border border-orbit bg-cosmosAlt px-3 py-1.5 text-sm text-starlight">VS Code</li>
+                <li class="rounded-md border border-orbit bg-cosmosAlt px-3 py-1.5 text-sm text-starlight">Kiro Crew (agent orchestration)</li>
+                <li class="rounded-md border border-orbit bg-cosmosAlt px-3 py-1.5 text-sm text-starlight">AI coding assistants</li>
+                <li class="rounded-md border border-orbit bg-cosmosAlt px-3 py-1.5 text-sm text-starlight">Prompt engineering</li>
+                <li class="rounded-md border border-orbit bg-cosmosAlt px-3 py-1.5 text-sm text-starlight">Gemini API</li>
               </ul>
             </div>
           </div>
@@ -1298,29 +634,31 @@
       </div>
     </section>
 
-    <hr class="section-rule" />
+    <hr class="mx-auto w-[calc(100%-2.5rem)] max-w-[calc(1080px-6rem)] border-0 border-t border-orbit sm:w-[calc(100%-4rem)]" />
 
     <!-- Projects -->
-    <section id="projects" class="section-block" aria-labelledby="projects-heading">
-      <div class="container">
-        <h2 id="projects-heading">Projects</h2>
+    <section id="projects" class="py-16 sm:py-20" aria-labelledby="projects-heading">
+      <div class="mx-auto max-w-[1080px] px-5 sm:px-8 lg:px-12">
+        <h2 id="projects-heading" class="text-balance font-display text-[clamp(2rem,3.8vw,2.75rem)] font-semibold leading-tight tracking-[-0.02em] text-starlight mb-7">
+          Projects
+        </h2>
 
-        <div class="project-list">
+        <div class="grid gap-6">
           <!-- Project 1: Touchpoint -->
-          <article class="project-item">
-            <div class="project-aside">
-              <h3>Touchpoint</h3>
-              <span class="project-date">May 2026</span>
-              <span class="award-pill award-pill--gold">
+          <article class="project-item grid items-start gap-5 rounded-xl border border-orbit bg-cosmos p-6 sm:p-8 md:grid-cols-[minmax(190px,0.42fr)_1fr] md:gap-9">
+            <div class="flex flex-col gap-2.5">
+              <h3 class="font-display text-2xl font-semibold text-starlight">Touchpoint</h3>
+              <span class="tabular-nums text-sm text-lavender">May 2026</span>
+              <span class="inline-block self-start rounded-full border border-gold/45 bg-gold/15 px-3 py-1 text-xs font-semibold text-gold">
                 2nd Overall &amp; 1st in Google Track · Quackhacks 3.0 (71 teams)
               </span>
             </div>
-            <div class="project-content">
-              <p class="project-summary">
+            <div class="flex flex-col gap-3.5">
+              <p class="max-w-[65ch] text-starlight">
                 Braille-vibrating gloves that let deafblind users browse the web by touch, built and shipped in 24 hours
                 with 2 teammates.
               </p>
-              <ul class="project-highlights">
+              <ul class="grid max-w-[65ch] list-disc gap-2 pl-5 text-[0.95rem] text-lavender">
                 <li>
                   Built the Gemini 2.5 Flash ranking step to organize page content into section-separated navigation
                   trees for structured web navigation.
@@ -1330,21 +668,21 @@
                   cached pre-generated navigation trees to disk to remove live API dependency during judging.
                 </li>
               </ul>
-              <div class="project-footer">
-                <ul class="tag-list" aria-label="Touchpoint technologies">
-                  <li class="tag">Python</li>
-                  <li class="tag">Flask</li>
-                  <li class="tag">Raspberry Pi</li>
-                  <li class="tag">Gemini 2.5 Flash</li>
+              <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
+                <ul class="flex flex-wrap gap-2" aria-label="Touchpoint technologies">
+                  <li class="rounded-md border border-orbit bg-cosmosAlt px-3 py-1 text-sm text-starlight">Python</li>
+                  <li class="rounded-md border border-orbit bg-cosmosAlt px-3 py-1 text-sm text-starlight">Flask</li>
+                  <li class="rounded-md border border-orbit bg-cosmosAlt px-3 py-1 text-sm text-starlight">Raspberry Pi</li>
+                  <li class="rounded-md border border-orbit bg-cosmosAlt px-3 py-1 text-sm text-starlight">Gemini 2.5 Flash</li>
                 </ul>
                 <a
-                  class="project-link"
                   href="https://github.com/Jakhangir18/touchpoint"
                   target="_blank"
                   rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1.5 text-[0.95rem] font-semibold text-wisteria no-underline transition hover:text-white hover:underline"
                 >
                   <span>View on GitHub</span>
-                  <svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <svg class="h-4 w-4 shrink-0" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M5 11L11 5M6 5h5v5" />
                   </svg>
                 </a>
@@ -1353,17 +691,17 @@
           </article>
 
           <!-- Project 2: Tournament Builder -->
-          <article class="project-item">
-            <div class="project-aside">
-              <h3>Tournament Builder</h3>
-              <span class="project-date">Aug 2025 – Present</span>
+          <article class="project-item grid items-start gap-5 rounded-xl border border-orbit bg-cosmos p-6 sm:p-8 md:grid-cols-[minmax(190px,0.42fr)_1fr] md:gap-9">
+            <div class="flex flex-col gap-2.5">
+              <h3 class="font-display text-2xl font-semibold text-starlight">Tournament Builder</h3>
+              <span class="tabular-nums text-sm text-lavender">Aug 2025 – Present</span>
             </div>
-            <div class="project-content">
-              <p class="project-summary">
+            <div class="flex flex-col gap-3.5">
+              <p class="max-w-[65ch] text-starlight">
                 Leaderboard sorting and bracket seeding system used at the largest DDR event in the USA for 100+
                 participants.
               </p>
-              <ul class="project-highlights">
+              <ul class="grid max-w-[65ch] list-disc gap-2 pl-5 text-[0.95rem] text-lavender">
                 <li>
                   Built the React and Supabase leaderboard sorting system ranking players best to worst for bracket
                   seeding.
@@ -1373,21 +711,21 @@
                   designers.
                 </li>
               </ul>
-              <div class="project-footer">
-                <ul class="tag-list" aria-label="Tournament Builder technologies">
-                  <li class="tag">React</li>
-                  <li class="tag">TypeScript</li>
-                  <li class="tag">Node.js</li>
-                  <li class="tag">Supabase</li>
+              <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
+                <ul class="flex flex-wrap gap-2" aria-label="Tournament Builder technologies">
+                  <li class="rounded-md border border-orbit bg-cosmosAlt px-3 py-1 text-sm text-starlight">React</li>
+                  <li class="rounded-md border border-orbit bg-cosmosAlt px-3 py-1 text-sm text-starlight">TypeScript</li>
+                  <li class="rounded-md border border-orbit bg-cosmosAlt px-3 py-1 text-sm text-starlight">Node.js</li>
+                  <li class="rounded-md border border-orbit bg-cosmosAlt px-3 py-1 text-sm text-starlight">Supabase</li>
                 </ul>
                 <a
-                  class="project-link"
                   href="https://www.blamethepads.com/"
                   target="_blank"
                   rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1.5 text-[0.95rem] font-semibold text-wisteria no-underline transition hover:text-white hover:underline"
                 >
                   <span>Visit blamethepads.com</span>
-                  <svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <svg class="h-4 w-4 shrink-0" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M5 11L11 5M6 5h5v5" />
                   </svg>
                 </a>
@@ -1396,20 +734,20 @@
           </article>
 
           <!-- Project 3: Rhythm Game Emulator -->
-          <article class="project-item">
-            <div class="project-aside">
-              <h3>Rhythm Game Emulator</h3>
-              <span class="project-date">Sep 2025 – Dec 2025</span>
-              <span class="award-pill">
+          <article class="project-item grid items-start gap-5 rounded-xl border border-orbit bg-cosmos p-6 sm:p-8 md:grid-cols-[minmax(190px,0.42fr)_1fr] md:gap-9">
+            <div class="flex flex-col gap-2.5">
+              <h3 class="font-display text-2xl font-semibold text-starlight">Rhythm Game Emulator</h3>
+              <span class="tabular-nums text-sm text-lavender">Sep 2025 – Dec 2025</span>
+              <span class="inline-block self-start rounded-full border border-orbitStrong bg-plum/30 px-3 py-1 text-xs font-semibold text-starlight">
                 CS 290 Hall of Fame Inductee (top final project of 150 students)
               </span>
             </div>
-            <div class="project-content">
-              <p class="project-summary">
+            <div class="flex flex-col gap-3.5">
+              <p class="max-w-[65ch] text-starlight">
                 Playable 4-key web rhythm game playing osu!mania beatmaps with accuracy scoring and an online
                 leaderboard.
               </p>
-              <ul class="project-highlights">
+              <ul class="grid max-w-[65ch] list-disc gap-2 pl-5 text-[0.95rem] text-lavender">
                 <li>
                   Co-built object-oriented systems for notes, receptors, timing events, and accuracy scoring.
                 </li>
@@ -1417,22 +755,22 @@
                   Led a 4-developer team from concept to deployment through agile sprints and task delegation.
                 </li>
               </ul>
-              <div class="project-footer">
-                <ul class="tag-list" aria-label="Rhythm Game Emulator technologies">
-                  <li class="tag">JavaScript</li>
-                  <li class="tag">Node.js</li>
-                  <li class="tag">Express</li>
-                  <li class="tag">Phaser</li>
-                  <li class="tag">Vite</li>
+              <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
+                <ul class="flex flex-wrap gap-2" aria-label="Rhythm Game Emulator technologies">
+                  <li class="rounded-md border border-orbit bg-cosmosAlt px-3 py-1 text-sm text-starlight">JavaScript</li>
+                  <li class="rounded-md border border-orbit bg-cosmosAlt px-3 py-1 text-sm text-starlight">Node.js</li>
+                  <li class="rounded-md border border-orbit bg-cosmosAlt px-3 py-1 text-sm text-starlight">Express</li>
+                  <li class="rounded-md border border-orbit bg-cosmosAlt px-3 py-1 text-sm text-starlight">Phaser</li>
+                  <li class="rounded-md border border-orbit bg-cosmosAlt px-3 py-1 text-sm text-starlight">Vite</li>
                 </ul>
                 <a
-                  class="project-link"
                   href="https://github.com/osu-cs290-f25/final-project-dance-dance-degenerates"
                   target="_blank"
                   rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1.5 text-[0.95rem] font-semibold text-wisteria no-underline transition hover:text-white hover:underline"
                 >
                   <span>View on GitHub</span>
-                  <svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <svg class="h-4 w-4 shrink-0" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M5 11L11 5M6 5h5v5" />
                   </svg>
                 </a>
@@ -1443,101 +781,190 @@
       </div>
     </section>
 
-    <hr class="section-rule" />
+    <hr class="mx-auto w-[calc(100%-2.5rem)] max-w-[calc(1080px-6rem)] border-0 border-t border-orbit sm:w-[calc(100%-4rem)]" />
 
     <!-- Hobbies -->
-    <section id="hobbies" class="section-block" aria-labelledby="hobbies-heading">
-      <div class="container">
-        <h2 id="hobbies-heading">Hobbies</h2>
+    <section id="hobbies" class="py-16 sm:py-20" aria-labelledby="hobbies-heading">
+      <div class="mx-auto max-w-[1080px] px-5 sm:px-8 lg:px-12">
+        <h2 id="hobbies-heading" class="text-balance font-display text-[clamp(2rem,3.8vw,2.75rem)] font-semibold leading-tight tracking-[-0.02em] text-starlight mb-7">
+          Hobbies
+        </h2>
 
-        <div class="hobbies-intro">
-          <div class="hobby-lead">
-            <span class="award-pill award-pill--gold">Top 20 Globally · Pump It Up</span>
-            <h3>Rhythm Games &amp; Competitive Pump It Up</h3>
-            <p>
+        <div class="mb-9 grid items-start gap-8 lg:grid-cols-[1.2fr_0.9fr] lg:gap-12">
+          <div class="flex flex-col gap-3.5">
+            <span class="inline-block self-start rounded-full border border-gold/45 bg-gold/15 px-3 py-1 text-xs font-semibold text-gold">
+              Top 20 Globally · Pump It Up
+            </span>
+            <h3 class="font-display text-2xl font-semibold text-starlight">Rhythm Games &amp; Competitive Pump It Up</h3>
+            <p class="max-w-[62ch] text-lavender">
               Outside of engineering, I spend much of my free time playing arcade and PC rhythm games—specifically
-              <strong>Pump It Up</strong>, where I compete as a <strong>Top 20 Pump It Up player globally</strong>.
+              <strong class="font-semibold text-starlight">Pump It Up</strong>, where I compete as a
+              <strong class="font-semibold text-starlight">Top 20 Pump It Up player globally</strong>.
             </p>
-            <p>
+            <p class="max-w-[62ch] text-lavender">
               That community also shapes what I build: from developing tournament bracket sorting at
-              <a href="https://www.blamethepads.com/" target="_blank" rel="noopener noreferrer">blamethepads.com</a>
+              <a href="https://www.blamethepads.com/" target="_blank" rel="noopener noreferrer" class="text-wisteria hover:text-white">blamethepads.com</a>
               to co-building an online 4-key rhythm game emulator.
             </p>
           </div>
 
-          <aside class="hobby-note" aria-label="Theme inspiration">
-            <h3>The Herta &amp; Visual Direction</h3>
-            <p>
-              This portfolio’s nocturnal obsidian, deep sapphire, royal plum, and gilded champagne palette is inspired by
-              <strong>The Herta</strong> from Honkai: Star Rail, paired with the two artworks below.
-            </p>
-          </aside>
+          <div class="flex flex-col gap-6">
+            <!-- Interactive 5-Panel Pump It Up Pad Motif -->
+            <div class="piu-pad-wrap rounded-xl border border-orbit bg-cosmos p-5">
+              <div class="mb-3 flex items-center justify-between gap-3">
+                <span class="text-sm font-semibold text-starlight">Pump It Up 5-Panel Pad</span>
+                <span id="piu-readout" class="tabular-nums text-xs text-lavender" aria-live="polite">Tap or press Q E S Z C</span>
+              </div>
+              <div class="mx-auto grid max-w-[216px] grid-cols-3 gap-2" role="group" aria-label="Interactive Pump It Up 5-panel step pad">
+                <button
+                  type="button"
+                  data-piu-panel="Up-Left"
+                  data-piu-key="q"
+                  aria-label="Up-left panel"
+                  class="piu-panel flex h-14 w-full items-center justify-center rounded-lg border border-crimson/50 bg-crimson/15 text-crimson hover:bg-crimson/25"
+                >
+                  <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M17 17L7 7M7 15V7h8" />
+                  </svg>
+                </button>
+                <div class="h-14 w-full rounded-lg border border-orbit/60 bg-obsidian" aria-hidden="true"></div>
+                <button
+                  type="button"
+                  data-piu-panel="Up-Right"
+                  data-piu-key="e"
+                  aria-label="Up-right panel"
+                  class="piu-panel flex h-14 w-full items-center justify-center rounded-lg border border-crimson/50 bg-crimson/15 text-crimson hover:bg-crimson/25"
+                >
+                  <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 17L17 7M9 7h8v8" />
+                  </svg>
+                </button>
+
+                <div class="h-14 w-full rounded-lg border border-orbit/60 bg-obsidian" aria-hidden="true"></div>
+                <button
+                  type="button"
+                  data-piu-panel="Center"
+                  data-piu-key="s"
+                  aria-label="Center panel"
+                  class="piu-panel flex h-14 w-full items-center justify-center rounded-lg border border-gold/55 bg-gold/15 text-gold hover:bg-gold/25"
+                >
+                  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                    <circle cx="12" cy="12" r="5" />
+                  </svg>
+                </button>
+                <div class="h-14 w-full rounded-lg border border-orbit/60 bg-obsidian" aria-hidden="true"></div>
+
+                <button
+                  type="button"
+                  data-piu-panel="Down-Left"
+                  data-piu-key="z"
+                  aria-label="Down-left panel"
+                  class="piu-panel flex h-14 w-full items-center justify-center rounded-lg border border-sapphire/50 bg-sapphire/15 text-sapphire hover:bg-sapphire/25"
+                >
+                  <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M17 7L7 17M15 17H7V9" />
+                  </svg>
+                </button>
+                <div class="h-14 w-full rounded-lg border border-orbit/60 bg-obsidian" aria-hidden="true"></div>
+                <button
+                  type="button"
+                  data-piu-panel="Down-Right"
+                  data-piu-key="c"
+                  aria-label="Down-right panel"
+                  class="piu-panel flex h-14 w-full items-center justify-center rounded-lg border border-sapphire/50 bg-sapphire/15 text-sapphire hover:bg-sapphire/25"
+                >
+                  <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 7l10 10M17 9v8H9" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <aside class="border-l-2 border-orbitStrong pl-5" aria-label="Theme inspiration">
+              <h3 class="font-display text-2xl font-semibold text-starlight">The Herta &amp; Visual Direction</h3>
+              <p class="mt-1.5 text-[0.95rem] text-lavender">
+                This portfolio’s nocturnal obsidian, deep sapphire, royal plum, and gilded champagne palette is inspired
+                by <strong class="font-semibold text-starlight">The Herta</strong> from Honkai: Star Rail, paired with
+                the two artworks below.
+              </p>
+            </aside>
+          </div>
         </div>
 
-        <div class="hobby-gallery" aria-label="The Herta artwork gallery">
-          <figure class="art-card">
-            <div class="art-frame art-frame--landscape">
+        <div class="hobby-gallery grid items-stretch gap-6 md:grid-cols-[1.48fr_0.9fr]" aria-label="The Herta artwork gallery">
+          <figure class="m-0 flex flex-col overflow-hidden rounded-xl border border-orbit bg-cosmos">
+            <div class="aspect-[16/10] flex-1 overflow-hidden bg-obsidian">
               <img
                 src="assets/HertaBG.jpg"
                 alt="The Herta under a moonlit starry sky surrounded by glowing blue butterflies and violet blossoms"
                 loading="lazy"
+                class="block h-full w-full object-cover"
               />
             </div>
-            <figcaption class="art-caption">
-              <span><strong>Starlit Reverie</strong> — Cosmic sky &amp; azure butterflies</span>
-              <span>Art by <a href="https://www.bilibili.com/opus/1205255990394486785" target="_blank" rel="noopener noreferrer">绿竹暄</a></span>
+            <figcaption class="flex flex-wrap items-center justify-between gap-3 border-t border-orbit px-4 py-3.5 text-sm text-lavender">
+              <span><strong class="font-semibold text-starlight">Starlit Reverie</strong> — Cosmic sky &amp; azure butterflies</span>
+              <span>
+                Art by
+                <a href="https://www.bilibili.com/opus/1205255990394486785" target="_blank" rel="noopener noreferrer" class="text-wisteria hover:text-white">绿竹暄</a>
+              </span>
             </figcaption>
           </figure>
 
-          <figure class="art-card">
-            <div class="art-frame art-frame--portrait">
+          <figure class="m-0 flex flex-col overflow-hidden rounded-xl border border-orbit bg-cosmos">
+            <div class="aspect-[3/4] flex-1 overflow-hidden bg-obsidian">
               <img
                 src="assets/HertaAwesome.png"
                 alt="Portrait illustration of The Herta with violet eyes, dark dress, sparkles, and gold filigree borders"
                 loading="lazy"
+                class="block h-full w-full object-cover object-top"
               />
             </div>
-            <figcaption class="art-caption">
-              <span><strong>Madam Herta</strong> — Violet &amp; celestial gold</span>
-              <span>Art by <a href="https://x.com/ov_qae/status/2094811029419225157?s=20" target="_blank" rel="noopener noreferrer">睡魔</a></span>
+            <figcaption class="flex flex-wrap items-center justify-between gap-3 border-t border-orbit px-4 py-3.5 text-sm text-lavender">
+              <span><strong class="font-semibold text-starlight">Madam Herta</strong> — Violet &amp; celestial gold</span>
+              <span>
+                Art by
+                <a href="https://x.com/ov_qae/status/2094811029419225157?s=20" target="_blank" rel="noopener noreferrer" class="text-wisteria hover:text-white">睡魔</a>
+              </span>
             </figcaption>
           </figure>
         </div>
       </div>
     </section>
 
-    <hr class="section-rule" />
+    <hr class="mx-auto w-[calc(100%-2.5rem)] max-w-[calc(1080px-6rem)] border-0 border-t border-orbit sm:w-[calc(100%-4rem)]" />
 
     <!-- Contact -->
-    <section id="contact" class="section-block" aria-labelledby="contact-heading">
-      <div class="container">
-        <div class="contact-box">
-          <h2 id="contact-heading">Contact</h2>
-          <p>
+    <section id="contact" class="py-16 sm:py-20" aria-labelledby="contact-heading">
+      <div class="mx-auto max-w-[1080px] px-5 sm:px-8 lg:px-12">
+        <div class="max-w-[62ch]">
+          <h2 id="contact-heading" class="text-balance font-display text-[clamp(2rem,3.8vw,2.75rem)] font-semibold leading-tight tracking-[-0.02em] text-starlight mb-4">
+            Contact
+          </h2>
+          <p class="text-lavender">
             Have any questions or want to get in touch? Feel free to reach out.
           </p>
-          <ul class="contact-links">
-            <li><a href="mailto:wtujo83@gmail.com">wtujo83@gmail.com</a></li>
+          <ul class="mt-7 flex flex-wrap gap-x-7 gap-y-3 text-[0.98rem] font-semibold">
+            <li><a href="mailto:wtujo83@gmail.com" class="text-wisteria hover:text-white">wtujo83@gmail.com</a></li>
             <li>
-              <a href="https://linkedin.com/in/william-tu-sel" target="_blank" rel="noopener noreferrer">
+              <a href="https://linkedin.com/in/william-tu-sel" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-wisteria hover:text-white">
                 <span>LinkedIn</span>
-                <svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <svg class="h-4 w-4 shrink-0" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M5 11L11 5M6 5h5v5" />
                 </svg>
               </a>
             </li>
             <li>
-              <a href="https://github.com/sel-herta" target="_blank" rel="noopener noreferrer">
+              <a href="https://github.com/sel-herta" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-wisteria hover:text-white">
                 <span>GitHub</span>
-                <svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <svg class="h-4 w-4 shrink-0" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M5 11L11 5M6 5h5v5" />
                 </svg>
               </a>
             </li>
             <li>
-              <a href="#resume-action" data-resume-trigger>
+              <a href="#resume-action" data-resume-trigger class="inline-flex items-center gap-1.5 text-wisteria hover:text-white">
                 <span>Resume</span>
-                <svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <svg class="h-4 w-4 shrink-0" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M5 11L11 5M6 5h5v5" />
                 </svg>
               </a>
@@ -1548,12 +975,12 @@
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="container footer-inner">
+  <footer class="site-footer border-t border-orbit py-7 text-sm text-lavender">
+    <div class="mx-auto flex max-w-[1080px] flex-wrap items-center justify-between gap-4 px-5 sm:px-8 lg:px-12">
       <span>&copy; 2026 William Tu</span>
-      <a class="back-to-top" href="#top">
+      <a href="#top" class="inline-flex items-center gap-1.5 text-wisteria no-underline hover:text-white hover:underline">
         <span>Back to top</span>
-        <svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <svg class="h-4 w-4 shrink-0" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M8 13V3M4 7l4-4 4 4" />
         </svg>
       </a>
@@ -1628,6 +1055,41 @@
         });
 
         updateControls();
+      }
+
+      const piuPanels = Array.from(document.querySelectorAll("[data-piu-panel]"));
+      const piuReadout = document.getElementById("piu-readout");
+      const piuByKey = new Map();
+
+      function triggerPanel(btn) {
+        if (!btn) return;
+        const name = btn.getAttribute("data-piu-panel");
+        btn.classList.add("is-active");
+        if (piuReadout && name) {
+          piuReadout.textContent = "Step: " + name;
+        }
+        window.setTimeout(function () {
+          btn.classList.remove("is-active");
+        }, 140);
+      }
+
+      piuPanels.forEach(function (btn) {
+        const key = btn.getAttribute("data-piu-key");
+        if (key) piuByKey.set(key, btn);
+        btn.addEventListener("click", function () {
+          triggerPanel(btn);
+        });
+      });
+
+      const padGroup = document.querySelector("[role='group'][aria-label*='Pump It Up']");
+      if (padGroup) {
+        padGroup.addEventListener("keydown", function (event) {
+          const btn = piuByKey.get(event.key.toLowerCase());
+          if (btn) {
+            event.preventDefault();
+            triggerPanel(btn);
+          }
+        });
       }
 
       document.querySelectorAll("[data-resume-trigger]").forEach(function (link) {
