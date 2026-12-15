@@ -1,6 +1,8 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 
 export function PointerEffects() {
+  const spark = useRef<SVGSVGElement>(null);
+
   useEffect(() => {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
     const root = document.documentElement;
@@ -16,35 +18,33 @@ export function PointerEffects() {
       root.style.removeProperty("--y");
     }
 
-    function burst(event: PointerEvent) {
+    function twinkle(event: PointerEvent) {
       if (reduced.matches || event.button !== 0) return;
-      const colors = ["#f3d493", "#ef90c4", "#8ebeff", "#c7a8ff"];
-      for (let i = 0; i < 8; i++) {
-        const angle = i * Math.PI / 4;
-        const distance = i % 2 ? 50 : 32;
-        const spark = document.createElement("i");
-        spark.className = "step-spark";
-        spark.style.left = event.clientX - 6 + "px";
-        spark.style.top = event.clientY - 6 + "px";
-        spark.style.background = colors[i % colors.length];
-        document.body.append(spark);
-        const animation = spark.animate([
-          { transform: "scale(.4)", opacity: 1 },
-          { transform: `translate(${Math.cos(angle) * distance}px, ${Math.sin(angle) * distance}px) scale(0)`, opacity: 0 }
-        ], { duration: 540, easing: "ease-out" });
-        animation.onfinish = () => spark.remove();
-      }
+      const star = spark.current;
+      if (!star) return;
+      star.style.left = event.clientX + "px";
+      star.style.top = event.clientY + "px";
+      star.animate([
+        { opacity: 0.85, transform: "scale(.55)" },
+        { opacity: 0.9, transform: "scale(1)", offset: 0.25 },
+        { opacity: 0, transform: "scale(.25)" }
+      ], { duration: 320, easing: "ease-out" });
     }
 
     window.addEventListener("pointermove", move);
-    window.addEventListener("pointerdown", burst);
+    window.addEventListener("pointerdown", twinkle);
     root.addEventListener("pointerleave", clear);
     return () => {
       window.removeEventListener("pointermove", move);
-      window.removeEventListener("pointerdown", burst);
+      window.removeEventListener("pointerdown", twinkle);
       root.removeEventListener("pointerleave", clear);
       clear();
     };
   }, []);
-  return null;
+  return (
+    <svg ref={spark} aria-hidden="true" viewBox="-12 -12 24 24"
+      className="pointer-events-none fixed z-50 -m-3 h-6 w-6 opacity-0" fill="#f3d493">
+      <path d="M0 -12Q1 -1 9 0Q1 1 0 12Q-1 1 -9 0Q-1 -1 0 -12" />
+    </svg>
+  );
 }

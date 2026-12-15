@@ -90,15 +90,6 @@ nav { flex-wrap: wrap; gap: .75rem 1.5rem; }
   pointer-events: none;
   background: radial-gradient(260px circle at var(--x, -500px) var(--y, -500px), #9465ff24, transparent);
 }
-.step-spark {
-  position: fixed;
-  pointer-events: none;
-  z-index: 50;
-  width: 12px;
-  height: 12px;
-  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
-}
-
 @media (max-width: 920px) {
   .site-header nav { order: 3; width: 100%; }
 }
@@ -227,26 +218,50 @@ nav { flex-wrap: wrap; gap: .75rem 1.5rem; }
   to { opacity: 1; transform: translateY(0); }
 }
 
-@keyframes violet-sweep {
-  from { background-position: center, 120% 50%; }
-  to { background-position: center, -20% 50%; }
+.section-backdrop {
+  width: clamp(7rem, 21vw, 14rem);
+  pointer-events: none;
+  opacity: .8;
+}
+
+@media (max-width: 767px) {
+  #about .section-backdrop { width: min(45vw, 12rem); }
+  #experience .job-marker { display: none; }
+  .section-backdrop { width: 5rem; flex-shrink: 0; }
+  .section-heading { gap: .5rem; }
+}
+
+@keyframes trace {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes strike {
+  0% { opacity: .25; transform: scale(.65); }
+  50% { opacity: 1; transform: scale(1.25); }
+  100% { opacity: .85; transform: scale(1); }
 }
 
 @media screen and (prefers-reduced-motion: no-preference) {
-  ::view-transition {
-    pointer-events: none;
-    background:
-      url("/step.svg") center / clamp(48px, 9vmin, 84px) no-repeat,
-      linear-gradient(115deg, #12111b 30%, #30224c 45%, #493475 50%, #232947 55%, #12111b 70%)
-        center / 220% 100% no-repeat;
-    background-color: #12111b;
-    animation: violet-sweep 520ms ease-in-out both;
+  .section-backdrop path[pathLength] {
+    stroke-dasharray: 1;
+    animation: trace 680ms 250ms cubic-bezier(.22,.6,.3,1) both;
   }
 
+  .section-backdrop :is(.note, .letter, .job-marker) {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: strike 360ms 700ms ease-out both;
+  }
+
+  .section-backdrop .job-marker { transition: cx 320ms ease; }
+  #projects .section-backdrop g > * { animation-delay: inherit; }
+  #education .section-backdrop path:last-child { animation-delay: 430ms; }
+  ::view-transition { pointer-events: none; background: #12111b; }
   ::view-transition-group(root) { animation: none; }
   ::view-transition-old(root), ::view-transition-new(root) { mix-blend-mode: normal; }
-  ::view-transition-old(root) { animation: step-out 190ms ease-in both; }
-  ::view-transition-new(root) { animation: step-in 310ms 210ms cubic-bezier(.2,.75,.25,1) both; }
+  ::view-transition-old(root) { animation: step-out 140ms ease-in both; }
+  ::view-transition-new(root) { animation: step-in 250ms 90ms cubic-bezier(.2,.75,.25,1) both; }
 
   @supports not selector(::view-transition-old(root)) {
     .portfolio-section:not([hidden]), .landing-copy {
@@ -268,7 +283,7 @@ nav { flex-wrap: wrap; gap: .75rem 1.5rem; }
   .profile-row { grid-template-columns: 30% minmax(0, 1fr); }
   .section-heading { margin-bottom: 1rem; }
   h1, h2 { font-size: 1.5rem; }
-  .site-header, .landing, .site-footer, .timeline-controls, .timeline-hint,
+  .section-backdrop, .site-header, .landing, .site-footer, .timeline-controls, .timeline-hint,
   .hobby-gallery, .piu-pad-wrap, #root::before, button { display: none !important; }
   .timeline-track { display: grid; overflow: visible; }
   .timeline-card, .project-item, .edu-card { break-inside: avoid; }

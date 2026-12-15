@@ -77,6 +77,7 @@ export function ExperienceSection({ experiences }: ExperienceSectionProps) {
     <PortfolioSection
       id="experience"
       title="Experience"
+      activeJob={activeIndex}
       controls={
         <div className="timeline-controls hidden items-center gap-2.5 md:flex" aria-label="Timeline navigation controls">
           <span className="tabular-nums mr-1.5 text-sm text-lavender" aria-live="polite">
